@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/school-owner-layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit School</title>
+
+    <!--    <link href="../../../static/css/school-rating.css" th:href="@{/css/school-rating.css}" rel="stylesheet" media="screen"/>-->
+
+    <link href="../../../static/css/breadcrumb.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/breadcrumb.css}"/>
+
+
+    <style>
+        input[type="radio"]:checked, input[type="checkbox"]:checked {
+            background-color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div class="content">
+
+        <!-- BreadCrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/owner/school/list}">School Management</a></li>
+                <li aria-current="page" class="breadcrumb-item active">Rating & Feedback</li>
+            </ol>
+        </nav>
+
+        <div class="container-fluid">
+
+            <!--                ====================== star ==============================-->
+            <!--                <div class="wrap">-->
+            <!--                    <div class="stars" >-->
+            <!--                        <label class="rate">-->
+            <!--                            <input type="radio" name="radio1" id="star1" value="star1">-->
+            <!--                            <div class="face"></div>-->
+            <!--                            <i class="far fa-star star one-star"></i>-->
+            <!--                        </label>-->
+            <!--                        <label class="rate">-->
+            <!--                            <input type="radio" name="radio1" id="star2" value="star2">-->
+            <!--                            <div class="face"></div>-->
+            <!--                            <i class="far fa-star star two-star"></i>-->
+            <!--                        </label>-->
+            <!--                        <label class="rate">-->
+            <!--                            <input type="radio" name="radio1" id="star3" value="star3">-->
+            <!--                            <div class="face"></div>-->
+            <!--                            <i class="far fa-star star three-star"></i>-->
+            <!--                        </label>-->
+            <!--                        <label class="rate">-->
+            <!--                            <input type="radio" name="radio1" id="star4" value="star4">-->
+            <!--                            <div class="face"></div>-->
+            <!--                            <i class="far fa-star star four-star"></i>-->
+            <!--                        </label>-->
+            <!--                        <label class="rate">-->
+            <!--                            <input type="radio" name="radio1" id="star5" value="star5">-->
+            <!--                            <div class="face"></div>-->
+            <!--                            <i class="far fa-star star five-star"></i>-->
+            <!--                        </label>-->
+            <!--                    </div>-->
+            <!--                </div>-->
+            <!--                ========================== Rating and feedback list =====================-->
+            <div class="UserListTable">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Rating</th>
+                        <th>Feedback</th>
+
+                        <!--                    <th>Role</th>-->
+                        <!--                    <th>Status</th>-->
+                        <!--                    <th>Actions</th>-->
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="rating : ${ratingDTOs}">
+                        <!--                        <tr th:each="user : ${userDTOs}">-->
+                        <td><span class="text-success" th:text="${rating.userName}"></span></td>
+                        <td><span class="text-success" th:text="${rating.avg}"></span></td>
+
+                        <td><span class="text-success" th:text="${rating.feedback}"></span></td>
+
+
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>$(function () {
+
+        $(document).on({
+            mouseover: function (event) {
+                $(this).find('.far').addClass('star-over');
+                $(this).prevAll().find('.far').addClass('star-over');
+            },
+            mouseleave: function (event) {
+                $(this).find('.far').removeClass('star-over');
+                $(this).prevAll().find('.far').removeClass('star-over');
+            }
+        }, '.rate');
+
+
+        $(document).on('click', '.rate', function () {
+            if (!$(this).find('.star').hasClass('rate-active')) {
+                $(this).siblings().find('.star').addClass('far').removeClass('fas rate-active');
+                $(this).find('.star').addClass('rate-active fas').removeClass('far star-over');
+                $(this).prevAll().find('.star').addClass('fas').removeClass('far star-over');
+            } else {
+                console.log('has');
+            }
+        });
+
+    });
+
+    </script>
+</th:block>
+</body>
+</html>

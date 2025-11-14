@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit School</title>
+
+    <!--    <link href="../../../static/css/school-rating.css" th:href="@{/css/school-rating.css}" rel="stylesheet" media="screen"/>-->
+
+    <link href="../../../static/css/breadcrumb.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/breadcrumb.css}"/>
+
+
+    <style>
+        input[type="radio"]:checked, input[type="checkbox"]:checked {
+            background-color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div class="content">
+
+        <!-- BreadCrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/admin/school/list}">School Management</a></li>
+                <li aria-current="page" class="breadcrumb-item active">Rating & Feedback</li>
+            </ol>
+        </nav>
+
+        <div class="container-fluid">
+            <div class="UserListTable">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Rating</th>
+                        <th>Feedback</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="rating : ${ratingDTOs}">
+                        <td><span class="text-success" th:text="${rating.userName}"></span></td>
+                        <td><span class="text-success" th:text="${rating.avg}"></span></td>
+                        <td><span class="text-success" th:text="${rating.feedback}"></span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>$(function () {
+
+        $(document).on({
+            mouseover: function (event) {
+                $(this).find('.far').addClass('star-over');
+                $(this).prevAll().find('.far').addClass('star-over');
+            },
+            mouseleave: function (event) {
+                $(this).find('.far').removeClass('star-over');
+                $(this).prevAll().find('.far').removeClass('star-over');
+            }
+        }, '.rate');
+
+
+        $(document).on('click', '.rate', function () {
+            if (!$(this).find('.star').hasClass('rate-active')) {
+                $(this).siblings().find('.star').addClass('far').removeClass('fas rate-active');
+                $(this).find('.star').addClass('rate-active fas').removeClass('far star-over');
+                $(this).prevAll().find('.star').addClass('fas').removeClass('far star-over');
+            } else {
+                console.log('has');
+            }
+        });
+
+    });
+
+    </script>
+</th:block>
+</body>
+</html>

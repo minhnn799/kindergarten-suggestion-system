@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1 th:each="schoolDTO : ${schools}">
+    <p th:text="${schoolDTO.imageUrl()}"></p>
+    <p th:text="${schoolDTO.schoolName()}"></p>
+    <p th:text="${schoolDTO.typeName()}"></p>
+    <p th:text="${schoolDTO.phoneNumber()}"></p>
+    <p th:text="${schoolDTO.email}"></p>
+    <p th:text="${schoolDTO.fullAddress}"></p>
+    <p th:text="${schoolDTO.methodName}"></p>
+    <p th:text="${schoolDTO.childAgeRange}"></p>
+    <p th:text="${schoolDTO.feeRange}"></p>
+    <p th:text="${schoolDTO.facilities}"></p>
+    <p th:text="${schoolDTO.utilities}"></p>
+    <p th:text="${schoolDTO.schoolId}"></p>
+</h1>
+</body>
+</html>

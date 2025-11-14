@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Parent Detail</title>
+
+    <link media="screen" rel="stylesheet"
+          th:href="@{/css/add-new-school.css}"/>
+
+    <link media="screen"
+          rel="stylesheet" th:href="@{/css/breadcrumb.css}"/>
+
+</head>
+<style>
+    .rating {
+        color: orange;
+    }
+</style>
+<body>
+
+<th:block layout:fragment="content">
+    <!-- BreadCrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/admin/parents}">Parent Management</a></li>
+            <li aria-current="page" class="breadcrumb-item active">Parent Detail</li>
+        </ol>
+    </nav>
+
+    <div class="container-fluid">
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="form-container">
+                <div class="title">
+                    <h1>Parent Detail</h1>
+                </div>
+                <!-- School Name and School Type on the same row -->
+                <div class="form-field row">
+                    <div class="col-md-6">
+                        <label for="full-name">Full Name</label>
+                        <input class="form-control" id="full-name" name="full_name" readonly
+                               required th:value="${parent.fullName}" type="text">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email">Email</label>
+                        <input class="form-control" id="email" name="email" readonly required
+                               th:value="${parent.email}" type="text">
+                    </div>
+                </div>
+
+                <div class="form-field row">
+                    <div class="col-md-6">
+                        <label for="phone">Phone Num</label>
+                        <input class="form-control" id="phone" name="phone" readonly required
+                               th:value="${parent.phoneNumber}" type="text">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="dob">DOB</label>
+                        <input class="form-control" id="dob" name="dob" readonly
+                               required th:value="${#temporals.format(parent.dob, 'dd/MM/yyyy')}" type="date">
+                    </div>
+                </div>
+
+                <div class="form-field row">
+                    <div class="col-md-6">
+                        <label for="address">Address</label>
+                        <input class="form-control" id="address" name="address" readonly required
+                               th:value="${parent.address}" type="text">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Provided Rating</label>
+                        <span class="rating"
+                              th:text="${rating != null and enrollment != null and rating.school.id == enrollment.school.id ? rating.ratingValue : 'No rating available'}">
+    </span></div>
+                </div>
+
+                <div class="form-field row">
+                    <div class="col-md-6">
+                        <label for="enrolled-school">Enrolled School</label>
+                        <input class="form-control"
+                               id="enrolled-school"
+                               name="enrolled-school" readonly required
+                               th:value="${enrollment != null ? enrollment.school.schoolDetail.schoolName : 'N/A'}"
+                               type="text">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="enrollment-status">Enrollment Status</label>
+                        <input class="form-control"
+                               id="enrollment-status"
+                               name="enrollment-status" readonly
+                               required
+                               th:value="${enrollment != null ? enrollment.enrollmentStatus.enrollmentStatusName : 'Not enrolled'}"
+                               type="text">
+                    </div>
+                </div>
+
+                <div class="form-field row">
+                    <div class="col-md-12">
+                        <label for="feedback">Feedback</label>
+                        <textarea class="form-control"
+                                  id="feedback"
+                                  name="feedback" readonly required style="height: 10rem"
+                                  th:text="${rating != null and enrollment != null and rating.school.id == enrollment.school.id ? rating.feedback : 'No feedback available'}"></textarea>
+                    </div>
+                </div>
+
+
+                <!-- Nếu chưa enroll, hiển thị danh sách trường -->
+                <form method="post" th:action="@{/enroll}" th:if="${enrollment == null}">
+                    <input name="parentId" th:value="${parent.id}" type="hidden"/>
+
+                    <label for="schoolSelect">Select School:</label>
+                    <select id="schoolSelect" name="schoolId">
+                        <option th:each="school : ${schools}"
+                                th:value="${school.id}"
+                                th:text="${school.schoolDetail.schoolName + ' - ' + school.schoolDetail.schoolCode}">
+                        </option>
+
+                    </select>
+
+                    <button class="btn enroll" type="submit">Enroll</button>
+                </form>
+
+                <!-- Nếu đã enroll, hiển thị nút Unenroll -->
+                <form method="post" th:action="@{/unenroll}" th:if="${enrollment != null}">
+                    <input name="parentId" th:value="${parent.id}" type="hidden"/>
+                    <input name="schoolId" th:value="${enrollment.school.id}" type="hidden"/>
+
+                    <button class="btn unenroll" type="submit">Unenroll</button>
+                </form>
+
+                <!--            </div>-->
+                <!--                &lt;!&ndash; Form Buttons &ndash;&gt;-->
+                <!--                <form th:if="${enrollment != null}" th:action="@{/unenroll}" method="post">-->
+                <!--                    <input type="hidden" name="parentId" th:value="${parent.id}" />-->
+                <!--                    <input type="hidden" name="schoolId" th:value="${enrollment.school.id}" />-->
+
+                <!--                    <button class="btn unenroll" type="submit">Unenroll</button>-->
+                <!--                </form>-->
+            </div>
+        </div>
+    </div>
+</th:block>
+
+
+</body>
+</html>

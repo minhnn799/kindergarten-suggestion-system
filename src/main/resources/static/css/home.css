@@ -1,0 +1,420 @@
+.hero {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px;
+    background-color: #f5f5f0;
+    overflow: hidden;
+    min-height: 400px;
+}
+
+.hero-content {
+    width: 45%;
+}
+
+.hero-content h1 {
+    font-size: 32px;
+    line-height: 1.4;
+    color: #4CAF50;
+}
+
+.hero-content p {
+    margin: 15px 0;
+    color: #666;
+}
+
+.join-btn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.hero-image {
+    /*width: 50%;*/
+    display: flex;
+    justify-content: center;
+    box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.58);
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 500px;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: white;
+    border-top-left-radius: 100% 60px;
+    border-top-right-radius: 100% 60px;
+}
+
+/*================================ testimonials ===================*/
+.testimonials {
+    padding: 60px 0;
+    background-color: #f8f9fa;
+    text-align: center;
+}
+
+
+.testimonials h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.testimonial-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.testimonial-item {
+    display: flex;
+    align-items: flex-start;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.testimonial-item img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.testimonial-content {
+    text-align: left;
+}
+
+.testimonial-content h3 {
+    font-size: 18px;
+    margin: 0;
+    color: #333;
+}
+
+.testimonial-content p {
+    font-size: 14px;
+    color: #555;
+    margin: 5px 0;
+}
+
+.rating {
+    color: #f5b942;
+    font-size: 16px;
+}
+
+/*===================== Service - item ==================*/
+
+.services {
+    text-align: center;
+    padding: 60px 0 100px 0;
+    background-color: #f5f5f0;
+    position: relative;
+}
+
+/*.services::before{*/
+/*    content: '';*/
+/*    position: absolute;*/
+/*    top: -60px;*/
+/*    left: 0;*/
+/*    width: 100%;*/
+/*    height: 80px;*/
+/*    background: white;*/
+/*    border-bottom-left-radius: 60% 100px;*/
+/*    border-bottom-right-radius: 50% 100px;*/
+/*}*/
+.services h2 {
+    font-size: 24px;
+    margin-bottom: 40px;
+    color: #555;
+}
+
+.service-list {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.service-item {
+    background-color: #4caf50;
+
+    padding: 30px 20px;
+    width: 160px;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 2px 5px rgba(0, 0, 0, 0.38);
+}
+
+.service-item img {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 10px;
+}
+
+.service-item h3 {
+    font-size: 14px;
+    color: white;
+    margin: 0;
+}
+
+/* Hover hiệu ứng nổi nhẹ */
+.service-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/*=================search ========================*/
+
+.hero-content_search {
+    background: url('https://images.unsplash.com/photo-1596496053955-d03f8c7b2704') no-repeat center center;
+    background-size: cover;
+    /*height: 100vh;*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+
+}
+
+.hero-overlay {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    width: 80%;
+    max-width: 600px;
+}
+
+.hero-overlay h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.hero-overlay p {
+    font-size: 16px;
+    margin: 10px 0;
+    color: #555;
+}
+
+/* Search box */
+.search-box {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-right: none;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+}
+
+.search-box button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    /*padding: 10px 20px;*/
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.search-box button:hover {
+    background-color: #287e2c;
+}
+
+/* Location box */
+.location-box {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.location-box select {
+    flex: 1;
+    /*padding: 10px;*/
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+.location-box button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    /*padding: 10px 20px;*/
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.location-box button:hover {
+    background-color: #287e2c;
+}
+
+/* Note */
+.hero-overlay small {
+    font-size: 12px;
+    color: #777;
+    display: block;
+    margin-top: 10px;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #4CAF50;
+    padding: 15px 50px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.header_menu ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+}
+
+.header_menu ul li {
+    display: inline;
+}
+
+.header_menu ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Nút Login/Sign Up */
+.guest-user {
+    display: flex;
+    gap: 10px;
+}
+
+.guest-user a {
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    text-align: center;
+    min-width: 90px; /* Đảm bảo hai nút có chiều rộng bằng nhau */
+}
+
+.btn-login {
+    background: white;
+    color: #4CAF50;
+    border: 2px solid #4CAF50;
+}
+
+.btn-signup {
+    background: #4CAF50;
+    color: white;
+    border: 2px solid #4CAF50;
+}
+
+.guest-user a:hover {
+    opacity: 0.8;
+}
+
+/* Căn chỉnh lại thẻ chứa Welcome! để hover hoạt động đúng */
+.auth-user {
+    position: relative;
+    color: black;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+/* Bỏ gạch chân và đảm bảo Welcome! luôn hiển thị */
+.auth-user span {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Mũi tên nhỏ hơn */
+.arrow {
+    font-size: smaller;
+    cursor: pointer;
+}
+
+/* Đảm bảo phần dropdown không bị lỗi hiển thị */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Menu dropdown ẩn mặc định */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    width: 150px;
+    z-index: 10;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Dropdown item */
+.dropdown-menu a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #333;
+    white-space: nowrap;
+}
+
+/* Hiển thị menu khi hover vào cả vùng chứa Welcome! */
+.auth-user:hover .dropdown-menu {
+    display: block;
+}
+

@@ -1,0 +1,97 @@
+:root {
+    --LogoutText-color: #779cf7;
+    --text-color: #6d94f7;
+}
+
+.ViewUserContent {
+    width: 100%;
+    height: 100%;
+}
+
+.ViewUserContent p {
+    color: var(--text-color);
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-top: 2rem;
+    margin-left: 2rem;
+}
+
+.ViewUserContent p i {
+    color: gray;
+    font-size: 1rem;
+    padding: 0 1rem
+}
+
+.UserDetail {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cancel-btn, .deactive-btn {
+    background-color: #f4f4f4;
+    color: black;
+}
+
+.cancel-btn:hover, .deactive-btn:hover {
+    background-color: #ddd;
+}
+
+.edit-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: #0056b3;
+}
+
+.form-container {
+    width: 62rem;
+    margin: 2rem auto;
+    height: 26rem;
+    padding: 2rem;
+    /*background: white;*/
+    border-radius: 0.5rem;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+
+    gap: 2rem;
+    position: relative;
+}
+
+.UserDetail_element {
+    display: flex;
+    gap: 2rem;
+}
+
+.button {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin-bottom: 2rem;
+    margin-right: 2rem;
+    display: flex;
+    gap: 7rem;
+}
+
+/*.button button{*/
+/*    white-space: nowrap;*/
+/*}*/
+.deactive_form {
+    width: 0;
+}
+
+.deactive-btn {
+    width: 6.5rem;
+    text-align: center;
+}

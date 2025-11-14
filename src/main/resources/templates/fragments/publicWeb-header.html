@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.w3.org/1999/xhtml"
+>
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+</head>
+<body>
+<header class="main-header" th:fragment="header">
+    <div class="header-container">
+        <div class="logo">
+            <a th:href="@{/index}">
+                <img alt="Logo" class="LogoImage" th:src="@{/uploads/logos/Logo_Final-removebg.png}">
+            </a>
+        </div>
+
+        <nav class="header_menu">
+            <ul>
+                <li><a th:href="@{/list-all}">School Search</a></li>
+                <li><a th:href="@{/contact}">Contact</a></li>
+                <li><a th:href="@{/about}">About Us</a></li>
+            </ul>
+        </nav>
+
+        <div class="user-menu">
+            <div class="auth-user" sec:authorize="isAuthenticated()">
+                <span class="text-white">Welcome, <span class="text-white"
+                                                        th:text="${#authentication.principal.fullName}"></span> <span
+                        class="arrow text-white">▾</span></span>
+                <div class="dropdown">
+
+                    <div class="dropdown-menu">
+                        <a th:href="@{/my-enrollments/list}">My Schools</a>
+                        <a th:href="@{/my-requests}">My Requests</a>
+                        <a th:href="@{/my-profile}">My Profile</a>
+<!--                        <a th:href="@{/admin/management}" sec:authorize="hasRole('Admin')">Management</a>-->
+                        <form id="logoutForm" method="post" th:action="@{/logout}">
+                            <a class="logout-link" href="#" onclick="confirmLogout(event);">Sign Out</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="guest-user" sec:authorize="isAnonymous()">
+                <a class="btn-login" th:href="@{/login}">Login</a>
+                <a class="btn-signup" th:href="@{/register}">Sign Up</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+</body>
+</html>

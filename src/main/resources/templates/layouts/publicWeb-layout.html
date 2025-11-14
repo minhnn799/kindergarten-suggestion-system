@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Hello Spring Boot!</title>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type"/>
+
+    <link href="/css/core.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/core.css}"/>
+
+    <link href="/css/HeaderFooter2.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/HeaderFooter2.css}"/>
+    <link href="/css/loader.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/loader.css}"/>
+
+    <link href="/css/LogOut.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/LogOut.css}"/>
+    <link href="/css/slick.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/slick.css}"/>
+    <link href="/css/slick-theme.css.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/slick-theme.css}"/>
+    <script src="../../static/js/LogOut.js" th:src="@{/js/LogOut.js}"></script>
+
+    <!-- Bootstrap CSS + fontawesome -->
+    <link href="/bootstrap-5.3.5/dist/css/bootstrap.min.css" media="screen" rel="stylesheet"
+          th:href="@{/bootstrap-5.3.5/dist/css/bootstrap.min.css}"/>
+    <link href="/fontawesome-free-6.7.2-web/css/all.min.css" media="screen" rel="stylesheet"
+          th:href="@{/fontawesome-free-6.7.2-web/css/all.min.css}"/>
+
+    <!-- Bootstrap JS -->
+    <script th:src="@{/js/jquery-3.7.1.min.js}"></script>
+    <script th:src="@{/js/popper.min.js}"></script>
+    <script th:src="@{/js/FileSaver.min.js}"></script>
+    <script th:src="@{/js/slick.min.js}"></script>
+    <script src="/bootstrap-5.3.5/dist/js/bootstrap.bundle.min.js" th:src="@{/bootstrap-5.3.5/dist/js/bootstrap.bundle.min.js}"></script>
+
+
+
+    <style>
+        input[type="radio"]:checked, input[type="checkbox"]:checked {
+            background-color: #4CAF50;
+        }
+    </style>
+</head>
+<body class="loading">
+<!--  Loader Animation -->
+<div id="loader">
+</div>
+<!-- Header -->
+<header>
+    <div th:replace="~{fragments/publicWeb-header :: header}"></div>
+</header>
+
+<!-- Main Content  -->
+<div class="container-fluid">
+    <div layout:fragment="content">
+        <p>Content goes here...</p>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</footer>
+
+<div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-3 shadow-lg">
+            <div class="modal-header border-0">
+                <h5 class="modal-title text-danger" id="logoutModalLabel">
+                    <i class="fas fa-sign-out-alt me-2"></i> Confirm Logout
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="fs-5 text-center">
+                    Are you sure you want to sign out? All unsaved changes will be lost.
+                </p>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmLogoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Yes, Sign Out
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ✅ Allow child templates to add JavaScript -->
+<th:block layout:fragment="scripts">
+    <script>
+
+    window.addEventListener("load", function() {
+    // Remove the 'loading' class once the page has fully loaded
+    document.body.classList.remove("loading");
+    document.body.classList.add("loaded");
+    });
+    </script>
+
+</th:block>
+
+</body>
+</html>

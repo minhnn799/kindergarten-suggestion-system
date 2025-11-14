@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link media="screen"
+          rel="stylesheet" th:href="@{/css/HeaderFooter.css}"/>
+</head>
+<body>
+<header th:fragment="header">
+<!--    <a href="http://localhost:8080/kss/index">-->
+<!--        <img alt="LogoImage" class="LogoImage" th:src="@{/uploads/logos/Logo_Final-removebg.png}">-->
+<!--    </a>-->
+    <div class="logo">
+        <a th:href="@{/index}">
+            <img alt="Logo" class="LogoImage" th:src="@{/uploads/logos/Logo_Final-removebg.png}">
+        </a>
+    </div>
+
+    <div class="auth-user" sec:authorize="isAuthenticated()">
+                <span class="text-white">Welcome, <span class="text-white"
+                                                        th:text="${#authentication.principal.fullName}"></span> <span
+                        class="arrow text-white">▾</span></span>
+        <div class="dropdown">
+
+            <div class="dropdown-menu">
+
+                <form id="logoutForm" method="post" th:action="@{/logout}">
+                    <a class="logout-link" href="#" onclick="confirmLogout(event);">Sign Out</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</header>
+</body>
+</html>

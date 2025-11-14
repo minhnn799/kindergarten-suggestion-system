@@ -1,0 +1,48 @@
+#loader {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    border: 8px solid #f3f3f3; /* Light gray */
+    border-top: 8px solid #28a745; /* Blue */
+    border-radius: 50%;
+    animation: spin 2s linear infinite;
+}
+
+/* Animation for spinning */
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+
+/* Hide loader when page is fully loaded */
+body.loaded #loader {
+    display: none;
+}
+
+/* Hide header, footer, and content while loading */
+body.loading header, body.loading .container-fluid, body.loading footer {
+    display: none;
+}
+body.loading{
+    background: white;
+    /*background: linear-gradient(*/
+    /*        to right top,*/
+    /*        rgba(61, 126, 170, 0.6),*/
+    /*        rgba(0, 162, 183, 0.6),*/
+    /*        rgba(58, 193, 165, 0.6),*/
+    /*        rgba(156, 216, 134, 0.6),*/
+    /*        rgba(255, 228, 122, 0.6)*/
+    /*),*/
+    /*url("/kss/uploads/logos/Logo_Final.jpg");*/
+    object-position: center;
+    object-fit: cover;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+body.loaded{
+    background: white;
+}

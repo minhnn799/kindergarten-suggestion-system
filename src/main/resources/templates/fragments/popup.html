@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Popup Components</title>
+    <link href="../../static/css/popup.css" rel="stylesheet" th:href="@{/css/popup.css}"/>
+</head>
+<body>
+
+<!-- Popup Yes/No -->
+<div th:fragment="yesNoPopup(message, yesRedirectUrl)">
+    <div class="popup-overlay" id="yesNoPopup" style="display: none;">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>Confirm Action</h2>
+            </div>
+            <div class="popup-body">
+                <p id="popupMessage" th:text="${message}">Are you sure you want to proceed?</p>
+            </div>
+            <div class="popup-footer">
+                <button class="yes-btn" th:attr="onclick='window.location=\'' + ${yesRedirectUrl} + '\''">Yes</button>
+                <button class="no-btn" onclick="closePopup()">No</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Popup Success -->
+<div th:fragment="successPopup(message)">
+    <div class="popup-overlay success-popup" id="successPopup" style="display: none;">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>Success</h2>
+            </div>
+            <div class="popup-body">
+                <p id="successMessage" th:text="${message}">Operation completed successfully!</p>
+            </div>
+            <div class="popup-footer">
+                <button class="ok-btn" onclick="closePopup()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Popup Fail -->
+<div th:fragment="failPopup">
+    <div class="popup-overlay fail-popup" id="failPopup" style="display: block;">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>Error</h2>
+            </div>
+            <div class="popup-body">
+                <p id="failMessage">Something went wrong. Please try again!</p>
+            </div>
+            <div class="popup-footer">
+                <button class="ok-btn" onclick="closePopup()">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function closePopup() {
+        document.querySelectorAll('.popup-overlay').forEach(popup => popup.style.display = 'none');
+    }
+</script>
+
+</body>
+</html>

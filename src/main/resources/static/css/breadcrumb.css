@@ -1,0 +1,41 @@
+/* Thiết lập cho breadcrumb */
+.breadcrumb {
+    background-color: transparent; /* Không có nền */
+    padding: 0; /* Xóa bỏ khoảng cách mặc định */
+    list-style: none; /* Loại bỏ kiểu danh sách */
+    font-size: 16px; /* Kích thước font */
+}
+
+/* Cho mỗi breadcrumb item */
+.breadcrumb-item {
+    display: inline-block; /* Hiển thị theo dạng inline-block */
+}
+
+/* Các link trong breadcrumb */
+.breadcrumb-item a {
+    text-decoration: none; /* Xóa gạch chân */
+    color: #72e178; /* Màu xanh cho các liên kết */
+    font-weight: bold; /* Làm đậm font chữ */
+}
+
+.breadcrumb-item a:hover {
+    color: #4CAF50; /* Màu khi hover */
+    text-decoration: underline; /* Gạch chân khi hover */
+}
+
+/* Mục breadcrumb đang active */
+.breadcrumb-item.active {
+    color: #6c757d; /* Màu xám cho mục active */
+    font-weight: normal; /* Chữ không đậm */
+}
+
+/* Phần ngăn cách giữa các breadcrumb items */
+.breadcrumb-item + .breadcrumb-item::before {
+    content: " > "; /* Biểu tượng phân cách */
+    padding: 0 8px; /* Khoảng cách */
+    color: #6c757d; /* Màu xám cho dấu phân cách */
+}
+
+.breadcrumb-item:first-child::before {
+    content: none; /* Không có dấu phân cách cho mục đầu tiên */
+}

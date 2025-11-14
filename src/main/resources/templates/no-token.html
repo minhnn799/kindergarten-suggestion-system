@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bảo trì hệ thống</title>
+    <link href="/bootstrap-5.3.5/dist/css/bootstrap.min.css" media="screen" rel="stylesheet"
+          th:href="@{/bootstrap-5.3.5/dist/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/error.css}">
+</head>
+<body>
+<div class="error-container">
+    <div class="error-code">🚧</div>
+    <div class="error-message">Your link is expired, please redo the action!</div>
+    <a class="btn btn-success" th:href="@{/home}">Return to homepage</a>
+</div>
+</body>
+</html>

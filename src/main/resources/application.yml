@@ -1,0 +1,58 @@
+jwt:
+  secret-key: eQmznZIsCnneseGKcntSL8u2wd95jsMFWx4DbLMzBEg7cdsIQU18TIt6+zVOiNpXWZID7L2K83WRCuGmwYL22g==
+  expiration-time: 315360000000
+#logging:
+#  level:
+#    org:
+#      springframework:
+#        security: debug
+#        web: debug
+logging:
+  level:
+    web: debug
+server:
+  servlet:
+    context-path: /kss
+    session:
+      timeout: 30000m
+spring:
+  application:
+    name: kindergarten-suggestion-system
+  datasource:
+
+#    url: jdbc:mysql://35.220.244.28:3306/KindergartenDB
+#    username: root
+#    password: '}"7YKqRKz)GhzZ;{'
+
+    url: jdbc:mysql://localhost:3306/KindergartenDB
+    username: root
+    password: root
+
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+  liquibase:
+    enabled: false
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: hn25.cpl.pjb.02.g1@gmail.com
+    password: ugqudcsynnycvrvo
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls.enable: true
+  mvc:
+    format:
+      date: yyyy-MM-dd
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+  web:
+    resources:
+      static-locations: classpath:/static/,file:uploads/

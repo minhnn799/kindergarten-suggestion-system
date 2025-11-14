@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/publicWeb-layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>School Detail</title>
+
+    <link href="/css/school-detail.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/school-detail.css}"/>
+    <link href="/bootstrap-5.3.5/dist/css/bootstrap.min.css" media="screen" rel="stylesheet"
+          th:href="@{/bootstrap-5.3.5/dist/css/bootstrap.min.css}"/>
+
+
+
+
+</head>
+<body>
+<th:block layout:fragment="content">
+    <div id="popup-rating-success" th:attr="data-success=${ratingSuccess}"></div>
+    <div class="container-detail">
+        <div class="slider">
+            <img alt="School" th:each="imageUrl : ${imageUrls}" th:src="${imageUrl}">
+        </div>
+
+        <div class="school-header">
+            <div class="school-info">
+<!--                <input id="id" th:text="${schoolDetail.id}" th:value="${schoolDetail.id}" style="display: none">-->
+                <h2 class="text-success" th:text="${schoolDetail.schoolName}">School Name</h2>
+                <p class="text-secondary"><i class="fas fa-key text-secondary"></i> <strong class="text-secondary">School Code:</strong>
+                    <span th:text="${schoolDetail.schoolCode}"></span></p>
+                <p class="text-danger"><i class="fas fa-map-marker-alt text-danger"></i> <strong class="text-danger">Address:</strong>
+                    <span th:text="${schoolDetail.school.address.addressDetail.houseNum}"></span></p>
+                <p class="text-primary"><i class="fas fa-envelope text-primary"></i> <strong
+                        class="text-primary">Email:</strong> <span th:text="${schoolDetail.email}"></span></p>
+                <p class="text-success"><i class="fas fa-phone text-success"></i> <strong
+                        class="text-success">Contact:</strong> <span th:text="${schoolDetail.phoneNumber}"></span></p>
+<!--                <p class="text-info"><i class="fas fa-globe text-info"></i> <strong class="text-info">Website:</strong>-->
+<!--                    <a th:href="${schoolDetail.website}" th:text="${schoolDetail.website}"></a></p>-->
+                <p class="text-success"><i class="fas fa-dollar-sign text-success"></i> <strong class="text-success">Tuition
+                    Fee:</strong>
+                    <th:block th:each="childReceiving : ${schoolDetail.school.childReceivings}">
+                        <span th:text="${childReceiving.feeRange}"></span>
+                    </th:block>
+                </p>
+                <p class="text-warning"><i class="fas fa-child text-warning"></i> <strong class="text-warning">Admission
+                    Age:</strong>
+                    <th:block th:each="childReceiving : ${schoolDetail.school.childReceivings}">
+                        <span th:text="${childReceiving.childAge.childAgeRange}"></span>
+                    </th:block>
+                </p>
+                <p class="text-secondary"><i class="fas fa-school text-secondary"></i> <strong class="text-secondary">School
+                    type:</strong> <span th:text="${schoolDetail.school.type.typeName}"></span></p>
+            </div>
+            <div class="actions">
+                <p class="rating">
+                    <span class="stars"></span>
+                    <b th:text="${#numbers.formatDecimal(avgRating, 1, 1)}"></b>⭐/5⭐
+                    (<span th:text="${ratingCount}"></span> ratings)
+                </p>
+                <button class="request-btn btn btn-success request-counselling-btn"
+                        data-bs-target="#counsellingModal"
+                        data-bs-toggle="modal"
+                        th:data-school-id="${schoolDetail.id}"
+                        th:data-school-name="${schoolDetail.schoolName}"
+                        th:id="'request-btn-' + ${schoolDetail.id}">
+                    Request Counseling
+                </button>
+                <button type="button" th:if="${canRate}" class="btn btn-outline-success mt-2" data-bs-toggle="modal"
+                        data-bs-target="#ratingModal">
+                    Rate school
+                </button>
+
+            </div>
+
+        </div>
+        <!-- ============================ Rate school ====================================-->
+
+        <!-- Button trigger modal -->
+
+
+
+        <!-- Modal -->
+        <div class="modal fade" id="ratingModal" tabindex="-1" role="dialog" aria-labelledby="ratingModalLabel"
+             aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <form method="post" th:action="@{/rating/{schoolId}/add-user-rating(schoolId=${schoolDetail.id})}"
+                      th:object="${CreateRatingDTO}">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title text-success" id="exampleModalLabel">Rate school</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+<!--                                <span aria-hidden="true">&times;</span>-->
+                            </button>
+                        </div>
+                        <div class="modal-body">
+
+                            <div th:each="ratingProperty, iterStat : ${ratingProperties}" class="mb-3">
+                                <label th:text="${ratingProperty.propertyName}" class="form-label fw-bold"></label>
+                                <div class="rating-stars  d-flex gap-1" th:data-index="${iterStat.index}">
+                                        <span th:each="i : ${#numbers.sequence(1,5)}"
+                                              class="star"
+                                              th:data-value="${i}"
+                                              th:data-index="${iterStat.index}">
+                                            <i class="fa fa-star"></i>
+                                        </span>
+                                    <!-- Hidden field để Thymeleaf bind giá trị đánh giá -->
+                                    <input type="hidden" class="rating-value" th:field="*{values[__${iterStat.index}__]}"/>
+                                </div>
+                            </div>
+
+                                <textarea class="form-control textarea-rating" maxlength="300" placeholder="Leave your feedback here..."
+                                          th:field="*{feedback}"></textarea>
+
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button  class="btn-rate btn btn-success" type="submit">Rate School</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+
+        <!--============================= Overview Rating ================================-->
+        <div class="tabs rounded">
+            <button class="tab active rounded-start" onclick="showTab('overview')">Overview</button>
+            <button class="tab rounded-end" onclick="showTab('ratings')">Ratings</button>
+        </div>
+
+        <div class="content" id="overviewContent">
+            <div class="school-intro mt-3 mb-3" >
+                <h3 class="text-success">School Introduction</h3>
+                <p th:text="${schoolDetail.schoolIntroduction}"></p>
+            </div>
+
+            <div class="facilities-utilities">
+                <div class="facilities">
+                    <h3 class="text-success">Facilities</h3>
+                    <ul class="checkbox-list list-group">
+                        <li class="list-group-item" th:each="schoolFacility : ${schoolDetail.school.schoolFacilities}">
+                            <span class="badge bg-success" th:text="${schoolFacility.facility.facilityName}"></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="utilities">
+                    <h3 class="text-success">Utilities</h3>
+                    <ul class="checkbox-list list-group">
+                        <li class="list-group-item" th:each="schoolUtility : ${schoolDetail.school.schoolUtilities}">
+                            <span class="badge bg-success" th:text="${schoolUtility.utility.utilityName}"></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+        <div class="container" id="ratingsContent"
+             style="display: none; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background-color: #f9f9f9;">
+            <div style="text-align: center" class="row">
+                <div class="rating_detail row" style="display: flex; align-items: center; font-size: 18px;">
+                    <h3 class="text-success" style="margin-bottom: 10px; ">
+                    <span class="mr-2">
+                        <b style="margin-left: 8px;" th:text="${#numbers.formatDecimal(avgRating, 1, 1)}"></b>⭐
+                    </span>
+                        (<span class="mr-2" th:text="${ratingCount}"></span> Ratings -
+                        <span class="mr-2 ml-2" th:text=" ${hiddenRatingsCount}"></span> Hidden)
+                    </h3>
+<!--                    <span class="stars" style="color: #ffcc00; font-size: 24px;">⭐⭐⭐⭐⭐</span>-->
+                </div>
+                <div style="text-align: end" class="col">
+                    <p th:each="i : ${ratingProperties}">
+                        <span th:text="${i.propertyName}"></span>
+                    </p>
+                </div>
+                <div style="text-align: left" class="col">
+                    <p th:each="i : ${averages}">
+                        <span th:text="${#numbers.formatDecimal(i, 1, 1)} + ' ⭐'"></span>
+                    </p>
+                </div>
+                <hr style="margin: 15px 0;">
+            </div>
+
+            <!-- Danh sách Feedback -->
+            <div class="container row" id="rating-div" style="border-bottom: 1px solid #ddd; padding: 10px 0;"
+                 th:each="ratingDTO : ${ratingDTOs}">
+                <div class="feedback row">
+                    <div class="col">
+                        <p style="font-weight: bold; color: #333;">
+                            <span th:text="${ratingDTO.rating.user.fullName}"></span>
+                        </p>
+                        <p>
+                            Date: <span th:text="${#dates.format(ratingDTO.rating.createdAt, 'HH:mm:ss (dd-MM-yyyy)')}"></span>
+                        </p>
+                        <p style="margin: 5px 0;">
+                            <i th:text="${ratingDTO.rating.feedback}"></i>
+                        </p>
+                    </div>
+                    <div class="col">
+                        <h6>
+                            Overall Rating:
+                            <span th:text="${ratingDTO.rating.avg} + '⭐'"></span>
+                        </h6>
+
+                        <div th:each="ratingDetail : ${ratingDTO.ratingDetails}" class="mb-2">
+                            <span style="font-weight: bold;" th:text="${ratingDetail.property.propertyName}"></span>
+                            <span>
+                                <span th:each="i : ${#numbers.sequence(1,5)}">
+                                    <i class="fa fa-star"
+                                       th:classappend="${i <= ratingDetail.value} ? 'text-warning' : 'text-secondary'"></i>
+                                </span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--=========================Request counselling =========================-->
+    <div aria-hidden="true" aria-labelledby="counsellingModalLabel" class="modal fade" id="counsellingModal"
+         tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="counsellingModalLabel">Request Counseling</h5>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="counsellingForm">
+                        <div class="mb-3">
+                            <label class="form-label">School:</label>
+                            <input class="form-control" id="schoolName" readonly type="text">
+                        </div>
+                        <input id="schoolId" type="hidden">
+
+                        <div class="mb-3">
+                            <label class="form-label">Full Name: <span style="color: red;">*</span></label>
+                            <input class="form-control" id="fullName" readonly type="text">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email: <span style="color: red;">*</span></label>
+                            <input type="email" class="form-control" id="email" disabled>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number:<span style="color: red;">*</span></label>
+                            <input type="text" class="form-control" id="phoneNumber" disabled>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Notes:<span style="color: red;">*</span></label>
+                            <textarea class="form-control" id="notes" rows="3"></textarea>
+                        </div>
+
+                        <button class="btn btn-success" id="submitRequest" type="button">Submit request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Popup Modal -->
+    <div aria-hidden="true" aria-labelledby="successModalLabel" class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-3 shadow-lg">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-success" id="successModalLabel">
+                        <i class="fas fa-check-circle me-2"></i> Success
+                    </h5>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="fs-5 text-center">
+                        <i class="fas fa-thumbs-up"></i> Your request has been successfully sent.
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button class="btn btn-success btn-lg" data-bs-dismiss="modal" type="button">
+                        <i class="fas fa-check-circle me-2"></i> OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Note Error Popup Modal -->
+    <div aria-hidden="true" aria-labelledby="errorModalLabel" class="modal fade" id="noteErrorModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-3 shadow-lg">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-danger" id="noteErrorModalLabel">
+                        <i class="fas fa-times-circle me-2"></i> Error
+                    </h5>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="fs-5 text-center text-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i> Please fill in your request counselling.
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button class="btn btn-danger btn-lg" data-bs-dismiss="modal" type="button">
+                        <i class="fas fa-times-circle me-2"></i> Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rating Error Popup Modal -->
+    <div aria-hidden="true" aria-labelledby="errorModalLabel" class="modal fade" id="ratingErrorModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-3 shadow-lg">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-danger" id="ratingErrorModalLabel">
+                        <i class="fas fa-times-circle me-2"></i> Error
+                    </h5>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="fs-5 text-center text-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i> Please fill in your rating.
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button class="btn btn-danger btn-lg" data-bs-dismiss="modal" type="button">
+                        <i class="fas fa-times-circle me-2"></i> Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Rating Modal Add-->
+    <div class="modal fade" id="addRatingSuccessModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content rounded-3 shadow-sm">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-success" id="addRatingSuccessModalLabel">
+                        <i class="fas fa-check-circle me-2"></i> Success
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="fs-5">
+                        <i class="fas fa-thumbs-up"></i> Rate school successfully.
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-success btn-sm" data-bs-dismiss="modal">
+                        <i class="fas fa-check-circle me-2"></i> OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Nội dung Ratings (mặc định ẩn) -->
+    <!--======================================================-->
+    <script>
+        // function nextRatingPage() {
+        //   var page = 1
+        //   var size = 10
+        //
+        //   let id = document.getElementById('id').value;
+        //   let ratingDiv = document.getElementById('rating-div');
+        //   ratingDiv.innerHTML = '';
+        //   let ratings = fetch(`kss/rating/${id}?page=${page}&size=${size}`)
+        //   .then(response => response.json())
+        //   page = page + 1
+        // }
+        $(".star").click(function () {
+            var ratingValue = $(this).data("value");  // Lấy giá trị của sao đã chọn
+            var propertyIndex = $(this).data("property");  // Lấy chỉ số của property
+
+            // Cập nhật giá trị vào input ẩn cho mỗi thuộc tính
+            $("input[name='ratingValue[" + propertyIndex + "]']").val(ratingValue);
+
+            // Thêm hoặc bỏ class 'rated' cho các sao trong cùng một nhóm (rating property)
+            $(".star[data-property='" + propertyIndex + "']").each(function () {
+                if ($(this).data("value") <= ratingValue) {
+                    $(this).addClass("rated");  // Sao đã chọn sẽ có màu vàng
+                } else {
+                    $(this).removeClass("rated");  // Các sao chưa chọn sẽ có màu xám
+                }
+            });
+        });
+
+
+        $(document).ready(function () {
+            function initializeSlider() {
+                if ($('.slider').hasClass('slick-initialized')) {
+                    $('.slider').slick('unslick'); // Xóa slider cũ nếu đã khởi tạo
+                }
+
+                $('.slider').slick({
+                    dots: true,
+                    infinite: true,
+                    speed: 500,
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 3000,
+                });
+            }
+
+            // Khởi tạo slider khi trang tải xong
+            $(window).on('load', function () {
+                initializeSlider();
+            });
+
+            // Nếu ảnh load động qua AJAX, thêm đoạn này để cập nhật lại slider sau khi DOM thay đổi
+            setTimeout(function () {
+                initializeSlider();
+            }, 500);
+        });
+
+        $(document).ready(function () {
+            let currentUser = null;
+
+            function fetchUserInfo() {
+                $.ajax({
+                    url: "/kss/api/user/profile",
+                    type: "GET",
+                    success: function (data) {
+                        currentUser = data;
+                        // Save user info to sessionStorage for future use
+                        sessionStorage.setItem("currentUser", JSON.stringify(currentUser));
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Error fetching user info:", status, error);
+                        alert("Unable to fetch user info: " + xhr.responseText);
+                    }
+                });
+            }
+
+
+            // Check if user data exists in sessionStorage
+            let savedUser = sessionStorage.getItem("currentUser");
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+            } else {
+                // Fetch user info if not found in sessionStorage
+                fetchUserInfo();
+            }
+
+            // Request Counselling Button Handler
+            $(".request-counselling-btn").click(function () {
+                let schoolId = $(this).data("school-id");
+                let schoolName = $(this).data("school-name");
+
+                $("#schoolId").val(schoolId);
+                $("#schoolName").val(schoolName);
+
+                // Only fetch the user profile again if necessary
+                if (!currentUser) {
+                    fetchUserInfo();
+                } else {
+                    // Populate form with current user info
+                    $("#fullName").val(currentUser.fullName || "");
+                    $("#email").val(currentUser.email || "");
+                    $("#phoneNumber").val(currentUser.phoneNumber || "");
+                }
+            });
+
+
+            $("#submitRequest").click(function () {
+                if (!currentUser) {
+                    alert("Unable to send request as user info is not loaded.");
+                    return;
+                }
+
+                // Lấy giá trị từ form
+                let fullName = $("#fullName").val().trim();
+                let email = $("#email").val().trim();
+                let phoneNumber = $("#phoneNumber").val().trim();
+                let notes = $("#notes").val().trim();
+
+                // Regex kiểm tra email và số điện thoại
+                let isValid = true;
+
+                if (notes === "") {
+                    // Boost z-index manually
+                    $('#noteErrorModal').css('z-index', 1060);
+
+                    // Create a second backdrop
+                    let backdrop = $('<div class="modal-backdrop fade show"></div>');
+                    backdrop.css('z-index', 1059);
+                    $('body').append(backdrop);
+
+                    $('#noteErrorModal').modal('show');
+                    $('#noteErrorModal').on('hidden.bs.modal', function () {
+                        // Remove only the last added backdrop (the one we manually appended)
+                        $('.modal-backdrop').last().remove();
+
+                        // Optional: Reset z-index of the modal
+                        $('#noteErrorModal').css('z-index', '');
+                    });
+                    return;
+                }
+
+                let requestData = {
+                    userId: currentUser.id,
+                    schoolId: $("#schoolId").val(),
+                    requestTypeId: 1,
+                    requestStatusId: 5,
+                    fullName: fullName,
+                    email: email,
+                    phoneNumber: phoneNumber,
+                    notes: notes
+                };
+
+                console.log("Dữ liệu gửi đi:", JSON.stringify(requestData, null, 2));
+
+                $.ajax({
+                    url: "/kss/api/counselling/request",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(requestData),
+                    success: function () {
+                        $('#successModal').modal('show');
+                        let schoolId = $("#schoolId").val();
+                        let button = $(`#request-btn-${schoolId}`);
+                        button.text("Requested");
+                        button.prop("disabled", true); // Disable the button
+
+                        // Close the modal after submission
+                        $("#counsellingModal").modal("hide");
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Lỗi AJAX:", status, error);
+                        alert("Có lỗi xảy ra: " + xhr.responseText);
+                    }
+                });
+            });
+        });
+
+
+        function showTab(tabName) {
+            // Lấy tất cả các tab
+            const tabs = document.querySelectorAll(".tab");
+            tabs.forEach(tab => tab.classList.remove("active"));
+
+            // Hiển thị tab được chọn
+            if (tabName === "overview") {
+                document.getElementById("overviewContent").style.display = "block";
+                document.getElementById("ratingsContent").style.display = "none";
+                tabs[0].classList.add("active");
+            } else if (tabName === "ratings") {
+                document.getElementById("overviewContent").style.display = "none";
+                document.getElementById("ratingsContent").style.display = "block";
+                tabs[1].classList.add("active");
+            }
+        }
+
+        async function updateRequestButtons() {
+            const buttons = document.querySelectorAll(".request-btn");
+
+            for (const button of buttons) {
+                const schoolId = button.getAttribute("data-school-id");
+
+                try {
+                    const response = await fetch(`/kss/api/counselling/check-request-status?schoolId=${schoolId}`);
+                    const status = (await response.text()).trim();
+
+                    console.log(`Checking schoolId=${schoolId}, status=${status}`); // Debug log
+
+                    if (status === "Open") {
+                        button.innerText = "Requested";
+                        button.disabled = true;
+                        button.classList.add("requested");
+                    } else if (status === "Closed") {
+                        button.innerText = "Request Counselling";
+                        button.disabled = false;
+                    }
+                } catch (error) {
+                    console.error("Error checking request status:", error);
+                }
+            }
+        }
+
+
+        // Gọi khi trang tải xong
+        document.addEventListener("DOMContentLoaded", updateRequestButtons);
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll('.rating-stars').forEach(function (starGroup) {
+                const stars = starGroup.querySelectorAll('.star');
+                const hiddenInput = starGroup.querySelector('input[type="hidden"]');
+
+                stars.forEach(function (star, index) {
+                    star.addEventListener('click', function () {
+                        const value = parseInt(star.getAttribute('data-value'));
+                        hiddenInput.value = value;
+
+                        // Làm sáng các sao đã chọn
+                        stars.forEach((s, i) => {
+                            s.classList.toggle('active', i < value);
+                        });
+                    });
+                });
+            });
+        });
+
+
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.querySelector("#ratingModal form");
+            const rateButton = form.querySelector(".btn-rate");
+            const trigger = document.getElementById('popup-rating-success');
+            const showRatingSuccess = trigger?.dataset.success === "true";
+            if (showRatingSuccess) {
+                $('#addRatingSuccessModal').modal('show');
+            }
+
+            rateButton.addEventListener("click", function (event) {
+                const ratingValues = form.querySelectorAll(".rating-value");
+                let allRated = true;
+
+                ratingValues.forEach((input, index) => {
+                    if (!input.value || input.value === "0") {
+                        allRated = false;
+                    }
+                });
+
+                if (!allRated) {
+                    event.preventDefault(); // chặn submit
+                    $('#ratingErrorModal').css('z-index', 1060);
+
+                    // Create a second backdrop
+                    let backdrop = $('<div class="modal-backdrop fade show"></div>');
+                    backdrop.css('z-index', 1059);
+                    $('body').append(backdrop);
+
+                    $('#ratingErrorModal').modal('show');
+                    $('#ratingErrorModal').on('hidden.bs.modal', function () {
+                        // Remove only the last added backdrop (the one we manually appended)
+                        $('.modal-backdrop').last().remove();
+
+                        // Optional: Reset z-index of the modal
+                        $('#ratingErrorModal').css('z-index', '');
+                    });
+                }
+            });
+        });
+    </script>
+
+</th:block>
+
+</body>
+</html>

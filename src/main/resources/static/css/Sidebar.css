@@ -1,0 +1,31 @@
+hr {
+    color: #72e178;
+}
+
+.sidebar-nav li {
+    list-style-type: none;
+}
+
+.back-button {
+    display: flex;
+    align-items: center; /* Căn giữa theo chiều dọc */
+    justify-content: center; /* Căn giữa theo chiều ngang */
+    gap: 8px; /* Khoảng cách giữa icon và chữ */
+    background-color: #28a745; /* Xanh lá */
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.3s;
+    width: 90%; /* Để căn giữa hoàn toàn */
+    text-align: center;
+}
+
+.back-button:hover {
+    background-color: #218838; /* Xanh lá đậm hơn khi hover */
+    text-decoration: none;
+}
+
+.sidebar-nav{
+    padding-left:0;
+    height:100%;
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/school-owner-layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Request Counseling</title>
+    <link href="../../../static/css/breadcrumb.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/breadcrumb.css}"/>
+
+    <link href="../../../static/css/view-search-school.css" media="screen" rel="stylesheet"
+          th:href="@{/css/view-search-school.css}"/>
+</head>
+<body>
+<!--<div th:if="${approved}" class="alert alert-success" role="alert">-->
+<!--    <span th:text="${approved}"></span>-->
+<!--</div>-->
+<!--<div th:if="${info}" class="alert alert-success" role="alert">-->
+<!--    <span th:text="${info}"></span>-->
+<!--</div>-->
+<!--<div th:if="${successMessage}" class="alert alert-success" role="alert">-->
+<!--    <span th:text="${successMessage}"></span>-->
+<!--</div>-->
+<th:block layout:fragment="content">
+    <div class="content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <!--        <li class="breadcrumb-item"><a th:href="@{/school/list}">Request Management</a></li>-->
+                <!--        <li class="breadcrumb-item active" aria-current="page">Request List</li>-->
+            </ol>
+        </nav>
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Main Content -->
+                <div class="main-content">
+                    <div class="title row d-flex justify-content-between align-items-center">
+                        <h1>Request List</h1>
+                    </div>
+                    <!-- Search Form -->
+                    <form action="/kss/owner/counselling-management/list" class="search-bar mt-4" method="post">
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <label for="search-school-name">Search by School</label>
+                                <select class="form-control" id="search-school-name" name="schoolName">
+                                    <option value="">Select School</option>
+                                    <th:block th:each="school : ${schools}">
+                                        <option th:text="${school.schoolDetail.schoolName}"
+                                                th:value="${school.id}"></option>
+                                    </th:block>
+                                </select>
+                            </div>
+
+                            <div class="form-group col-md-4">
+                                <label for="search-status-name">Search by Status</label>
+                                <select class="form-control" id="search-status-name" name="statusName">
+                                    <option value="">Select Status</option>
+                                    <th:block th:each="status : ${statuses}">
+                                        <option th:text="${status.requestStatusName}" th:value="${status.id}"></option>
+                                    </th:block>
+                                </select>
+                            </div>
+
+                            <div class="form-group col-md-4">
+                                <button class="btn search-school-btn" style="margin-top: 2rem" type="submit">Search
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Parent Table -->
+                    <table class="table table-bordered mt-4" id="school-table">
+                        <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Phone No.</th>
+                            <th>Email</th>
+                            <th>Request Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="request-list">
+                        <tr th:each="request : ${requests}">
+                            <td th:text="${request.parentName}"></td>
+                            <td th:text="${request.phoneNumber}"></td>
+                            <td th:text="${request.parentEmail}"></td>
+                            <td th:class="${request.statusName == 'Open' ? 'text-muted' : (request.statusName == 'Closed' ? 'text-success' : '')}"
+                                th:text="${request.statusName}">
+                            </td>
+                            <td>
+                                <!-- Nút xem detail -->
+                                <a class="text-info"
+                                   th:href="@{/owner/counselling-management/detail/{id}(id=${request.id})}">
+                                    Go to review
+                                </a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>
+
+</body>
+
+
+</html>

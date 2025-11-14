@@ -1,0 +1,607 @@
+ .search-result-message {
+        text-align: center;
+        font-size: 1.25rem; /* To hơn một chút, bạn có thể tăng nếu muốn */
+        font-weight: 500;
+        margin: 40px auto;
+        width: 100%;
+    }
+
+    .search-result-message p {
+        margin-bottom: 10px;
+    }
+.breadcrumb {
+    padding: 10px 30px;
+    font-size: 14px;
+    color: gray;
+}
+
+.main-content {
+    display: flex;
+    gap: 2rem;
+    padding: 20px 30px;
+    max-width: 1200px; /* Giới hạn chiều rộng */
+    margin: 0 auto; /* Căn giữa */
+    overflow-x: hidden; /* Ẩn thanh cuộn ngang */
+}
+
+.filters {
+    width: 250px;
+    padding-right: 20px;
+}
+
+/* Danh sách trường học */
+.school-list {
+    flex-grow: 1;
+}
+
+.school-card {
+    display: flex;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: white;
+}
+
+.school-image {
+    width: 20rem;
+}
+
+.school-image img {
+    width: 100%;
+    height: 10rem;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.school-info {
+    padding-left: 15px;
+    width: 50rem;
+}
+
+/*.tags span {*/
+/*    display: inline-block;*/
+/*    background: #28a745;*/
+/*    color: white;*/
+/*    padding: 5px 10px;*/
+/*    border-radius: 10px;*/
+/*    margin: 5px;*/
+/*    font-size: 12px;*/
+/*}*/
+.request-btn {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: auto;
+}
+
+.detail-btn {
+    background-color: #62b19f;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: auto;
+}
+
+.detail-btn:hover {
+    text-decoration: none;
+    color: white;
+}
+
+.enroll-btn {
+    background-color: #a179bd;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: auto;
+}
+
+.fa-map-pin {
+    color: red;
+}
+
+.fa-globe {
+    color: cyan;
+}
+
+.fa-money-bill-wave {
+    color: #f7ee7f;
+}
+
+.fa-child {
+    color: #ca2e55;
+}
+
+.fa-house {
+    color: #ff8360;
+}
+
+.school-card p {
+    padding-bottom: 0.3rem;
+}
+
+/* Căn giữa phân trang */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Thiết kế pagination */
+.pagination {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Thiết kế các nút trang */
+.pagination .page-item {
+    margin: 0 5px;
+}
+
+.pagination .page-link {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background: white;
+    color: #007bff;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* Hiệu ứng hover */
+.pagination .page-link:hover {
+    background: #007bff;
+    color: white;
+}
+
+/* Trang hiện tại */
+.pagination .active .page-link {
+    background: #007bff;
+    color: white;
+    font-weight: bold;
+}
+
+/* Nút Previous và Next */
+.pagination .disabled .page-link {
+    pointer-events: none;
+    background: #e9ecef;
+    color: #6c757d;
+}
+
+
+.filter-box {
+    width: 250px;
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 1rem;
+    font-family: Arial, sans-serif;
+    border: 1px solid #ddd;
+}
+
+.filter-group {
+    margin-bottom: 15px;
+}
+
+.filter-group h4 {
+    margin: 8px 0 5px;
+    font-size: 14px;
+    color: #4caf50;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.filter-group select,
+.filter-group input[type="text"] {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.fee-slider {
+    display: flex;
+    flex-direction: column;
+
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    background-color: #ddd;
+    border-radius: 5px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background-color: #4CAF50;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+.fee-values {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #555;
+    margin-top: 5px;
+}
+
+input[type="checkbox"] {
+    margin-right: 5px;
+    accent-color: #4CAF50;
+    color: white;
+}
+
+input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 5px;
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+h3 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #4caf50;
+    margin-bottom: 10px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 500px;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.modal-content h2 {
+    color: #4CAF50;
+    margin-bottom: 10px;
+}
+
+form label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+form textarea {
+    width: 100%;
+    padding: 8px;
+    /*margin-bottom: 10px;*/
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.cancel-btn, .submit-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background-color: #ccc;
+}
+
+.submit-btn {
+    background-color: #4CAF50;
+    color: white;
+    font-weight: bold;
+}
+
+.fee-values input {
+    width: 100px;
+    padding: 5px;
+    margin: 5px;
+}
+
+.hero-content_search {
+    background: url('https://images.unsplash.com/photo-1596496053955-d03f8c7b2704') no-repeat center center;
+    background-size: cover;
+    /*height: 100vh;*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+
+}
+
+.hero-overlay {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    width: 80%;
+    max-width: 600px;
+}
+
+.hero-overlay h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.hero-overlay p {
+    font-size: 16px;
+    margin: 10px 0;
+    color: #555;
+}
+
+/* Search box */
+.search-box {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-right: none;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+}
+
+.search-box button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    /*padding: 10px 20px;*/
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.search-box button:hover {
+    background-color: #287e2c;
+}
+
+/* Location box */
+.location-box {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.location-box select {
+    flex: 1;
+    /*padding: 10px;*/
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+.location-box button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    /*padding: 10px 20px;*/
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.location-box button:hover {
+    background-color: #287e2c;
+}
+
+
+/* Note */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #4CAF50;
+    padding: 15px 50px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.hero-overlay small {
+    font-size: 12px;
+    color: #777;
+    display: block;
+    margin-top: 10px;
+}
+
+.btn-login {
+    background: white;
+    color: #4CAF50;
+    border: 2px solid #4CAF50;
+}
+
+.btn-signup {
+    background: #4CAF50;
+    color: white;
+    border: 2px solid #4CAF50;
+}
+
+.guest-user a:hover {
+    opacity: 0.8;
+}
+
+
+/* Căn chỉnh lại thẻ chứa Welcome! để hover hoạt động đúng */
+.auth-user {
+    position: relative;
+    color: black;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+/* Bỏ gạch chân và đảm bảo Welcome! luôn hiển thị */
+.auth-user span {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Mũi tên nhỏ hơn */
+.arrow {
+    font-size: smaller;
+    cursor: pointer;
+}
+
+/* Đảm bảo phần dropdown không bị lỗi hiển thị */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Menu dropdown ẩn mặc định */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    width: 150px;
+    z-index: 10;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Dropdown item */
+.dropdown-menu a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #333;
+    white-space: nowrap;
+}
+
+/* Hiển thị menu khi hover vào cả vùng chứa Welcome! */
+.auth-user:hover .dropdown-menu {
+    display: block;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #4CAF50;
+    padding: 15px 50px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.header_menu ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+}
+
+.header_menu ul li {
+    display: inline;
+}
+
+.header_menu ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.school-card_button {
+    /*width: 0;*/
+    /*display: flex;*/
+    gap: 1rem;
+}
+
+.school-card_button a {
+    text-decoration: none;
+}
+
+input[readonly] {
+    background-color: #f1f1f1;
+    cursor: not-allowed;
+}

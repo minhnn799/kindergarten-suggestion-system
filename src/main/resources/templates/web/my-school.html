@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/publicWeb-layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My School</title>
+
+    <link media="screen" rel="stylesheet" th:href="@{/css/my-school.css}"/>
+
+</head>
+<body>
+<th:block layout:fragment="content">
+    <div class="container my-4">
+        <h2 class="text-center mb-4 text-success fw-bold">My School Enrollments</h2>
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th scope="col"><h4 class="text-success text-center fw-bold">School Information</h4></th>
+                <th scope="col"><h4 class="text-success text-center fw-bold">Rating & Feedback</h4></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="enrollment : ${enrollments}">
+                <!-- Left Column: School Information (Wider) -->
+                <td class="col-md-9">
+                    <div class="school-card position-relative">
+                        <a th:href="@{'/public/school/' + ${enrollment.school.id}}">
+                            <img alt="School Image"
+                                 class="school-image"
+                                 th:src="@{${schoolDetails.containsKey(enrollment.school.id) ? schoolDetails.get(enrollment.school.id).imagePath : '/default-image.jpg'}}">
+                        </a>
+
+                        <div class="school-info">
+                            <a class="text-decoration-none text-success" th:href="@{'/public/school/' + ${enrollment.school.id}}">
+                                <h2 class="school-title text-success" th:text="${schoolDetails.containsKey(enrollment.school.id) ?
+                                    schoolDetails.get(enrollment.school.id).schoolName : 'Không tìm thấy'}">
+                                </h2>
+                            </a>
+
+                            <p><strong>Address:</strong>
+                                <span th:if="${schoolDetails.containsKey(enrollment.school.id)
+                                    and schoolDetails.get(enrollment.school.id).school != null
+                                    and schoolDetails.get(enrollment.school.id).school.address != null
+                                    and schoolDetails.get(enrollment.school.id).school.address.addressDetail != null}"
+                                      th:text="${schoolDetails.get(enrollment.school.id).school.address.addressDetail.houseNum}"></span>
+                                <span th:unless="${schoolDetails.containsKey(enrollment.school.id)}">N/A</span>
+                            </p>
+
+                            <p><strong>Tuition Fee:</strong>
+                                <th:block th:if="${schoolDetails.containsKey(enrollment.school.id)
+                                    and schoolDetails.get(enrollment.school.id).school != null
+                                    and schoolDetails.get(enrollment.school.id).school.childReceivings != null}">
+                                    <th:block
+                                            th:each="childReceiving : ${schoolDetails.get(enrollment.school.id).school.childReceivings}">
+                                        <span th:text="${childReceiving.feeRange}"></span>
+                                    </th:block>
+                                </th:block>
+                            </p>
+
+                            <p><strong>Admission Age:</strong>
+                                <th:block th:if="${schoolDetails.containsKey(enrollment.school.id)
+                                    and schoolDetails.get(enrollment.school.id).school != null
+                                    and schoolDetails.get(enrollment.school.id).school.childReceivings != null}">
+                                    <th:block
+                                            th:each="childReceiving : ${schoolDetails.get(enrollment.school.id).school.childReceivings}">
+                                        <span th:text="${childReceiving.childAge.childAgeRange}"></span>
+                                    </th:block>
+                                </th:block>
+                            </p>
+
+                            <p><strong>School Type:</strong>
+                                <span th:text="${enrollment.school.type.typeName}"></span>
+                            </p>
+
+                            <!-- Facilities and Utilities -->
+                            <div class="tags">
+                                <p><strong>Facilities and Utilities:</strong>
+                                    <!-- Display list of Facilities -->
+                                    <th:block th:if="${schoolDetails.containsKey(enrollment.school.id)
+                                        and schoolDetails.get(enrollment.school.id).school != null
+                                        and schoolDetails.get(enrollment.school.id).school.schoolFacilities != null}">
+                                        <th:block
+                                                th:each="facility : ${schoolDetails.get(enrollment.school.id).school.schoolFacilities}">
+                                            <span class="badge bg-success"
+                                                  th:text="${facility.facility.facilityName}"></span>
+                                        </th:block>
+                                    </th:block>
+
+                                    <!-- Display list of Utilities -->
+                                    <th:block th:if="${schoolDetails.containsKey(enrollment.school.id)
+                                        and schoolDetails.get(enrollment.school.id).school != null
+                                        and schoolDetails.get(enrollment.school.id).school.schoolUtilities != null}">
+                                        <th:block
+                                                th:each="utility : ${schoolDetails.get(enrollment.school.id).school.schoolUtilities}">
+                                            <span class="badge bg-success"
+                                                  th:text="${utility.utility.utilityName}"></span>
+                                        </th:block>
+                                    </th:block>
+                                </p>
+                            </div>
+
+                            <p><strong>Average Rating:</strong>
+                                <span th:if="${averageRatings[enrollment.school.id] != null}">
+                                    <!-- Display the average rating and stars -->
+                                    <span th:text="${#numbers.formatDecimal(averageRatings[enrollment.school.id], 1, 1)}"></span>⭐ / 5⭐
+                                </span>
+                                <span th:unless="${averageRatings[enrollment.school.id] != null}">N/A</span>
+                            </p>
+
+                        </div>
+                        <button class="enrollment-status-btn position-absolute top-0 end-0 mt-4 me-5"
+                                disabled
+                                th:classappend="'btn ' +
+                              (${enrollment.enrollmentStatus.enrollmentStatusName == 'pending'} ? 'btn-secondary' : '') +
+                              (${enrollment.enrollmentStatus.enrollmentStatusName == 'approved'} ? 'btn-success' : '') +
+                              (${enrollment.enrollmentStatus.enrollmentStatusName == 'rejected'} ? 'btn-danger' : '') +
+                              (${enrollment.enrollmentStatus.enrollmentStatusName == 'enroll'} ? 'btn-warning' : '')"
+                                th:text="${enrollment.enrollmentStatus.enrollmentStatusName}"></button>
+                    </div>
+                    <div th:if="${enrollment.enrollmentStatus.enrollmentStatusName == 'enroll'}">
+                        <small class="text-danger">* Here is where the school admin enrolls you and you need to
+                            confirm </small>
+                        <!-- Enroll Button -->
+                        <button class="btn btn-success" id="enrollBtn"
+                                th:data-school-id="${enrollment.school.id}">
+                            Approve
+                        </button>
+
+                        <!-- Unenroll Button -->
+                        <button class="btn btn-danger" id="unenrollBtn"
+                                th:data-school-id="${enrollment.school.id}">
+                            Reject
+                        </button>
+
+                    </div>
+
+
+                </td>
+
+                <!-- Right Column: Rating & Feedback (Smaller) -->
+                <td class="col-md-3">
+                    <div class="sidebar">
+                        <!-- Show average rating or request feedback based on user action -->
+                        <div th:if="${ratings.containsKey(enrollment.school.id)}">
+                            <p>Your Average Rating</p>
+                            <p>
+                                <b th:if="${ratings.containsKey(enrollment.school.id)}"
+                                   th:text="${#numbers.formatDecimal(ratings[enrollment.school.id].avg, 1, 1)}">
+                                </b>⭐ / 5⭐
+                                <span th:unless="${ratings.containsKey(enrollment.school.id)}">
+                                    N/A
+                                </span>
+                            </p>
+                            <a th:href="@{'/public/school/' + ${enrollment.school.id}}">
+                                <button class="btn btn-primary">View Rating Details</button>
+                            </a>
+                        </div>
+
+                        <!-- If enrollment status is not 'Approved' -->
+                        <div th:unless="${enrollment.enrollmentStatus.enrollmentStatusName == 'approved'}">
+                            <p>There's no rating of yours for this school. You can only rate the school you're currently
+                                enrolled in.</p>
+                        </div>
+
+                        <div th:if="${enrollment.enrollmentStatus.enrollmentStatusName == 'approved'}"
+                             th:unless="${ratings.containsKey(enrollment.school.id)}">
+                            <p>You haven't rated the school yet. Please share with us your feedback</p>
+                            <a th:href="@{'/public/school/' + ${enrollment.school.id}}">
+                                <button class="btn btn-success">Rate School</button>
+                            </a>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div th:if="${not #lists.isEmpty(enrollments)}">
+            <!-- Pagination (if needed) -->
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                    <!-- Previous Page Button -->
+                    <li class="page-item" th:classappend="${currentPage == 1} ? 'disabled'">
+                        <a class="page-link" th:href="@{/my-enrollments/list(page=${currentPage - 1})}">&laquo; Previous</a>
+                    </li>
+
+                    <!-- Page Number Links -->
+                    <li class="page-item" th:each="i : ${#numbers.sequence(1, totalPages)}"
+                        th:classappend="${i == currentPage} ? 'active'">
+                        <a class="page-link" th:href="@{/my-enrollments/list(page=${i})}" th:text="${i}"></a>
+                    </li>
+
+                    <!-- Next Page Button -->
+                    <li class="page-item" th:classappend="${currentPage == totalPages} ? 'disabled'">
+                        <a class="page-link" th:href="@{/my-enrollments/list(page=${currentPage + 1})}">Next &raquo;</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Message for no enrollments -->
+        <div th:if="${noEnrollmentsMessage}">
+            <p class="text-center text-danger"><strong th:text="${noEnrollmentsMessage}"></strong></p>
+        </div>
+    </div>
+
+    <!-- Success Enroll Popup Modal -->
+    <div aria-hidden="true" aria-labelledby="successModalLabel" class="modal fade" id="enrollModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-3 shadow-lg">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-success" id="enrollModalLabel">
+                        <i class="fas fa-check-circle me-2"></i> Success
+                    </h5>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="fs-5 text-center">
+                        <i class="fas fa-thumbs-up"></i> You have approved the request successfully.
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button class="btn btn-success btn-lg" data-bs-dismiss="modal" type="button" id="enrollModalOkButton">
+                        <i class="fas fa-check-circle me-2"></i> OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Unenroll Popup Modal -->
+    <div aria-hidden="true" aria-labelledby="successModalLabel" class="modal fade" id="unenrollModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-3 shadow-lg">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-success" id="unenrollModalLabel">
+                        <i class="fas fa-check-circle me-2"></i> Success
+                    </h5>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="fs-5 text-center">
+                        <i class="fas fa-thumbs-up"></i> You have rejected the request successfully.
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button class="btn btn-success btn-lg" data-bs-dismiss="modal" type="button" id="unenrollModalOkButton">
+                        <i class="fas fa-check-circle me-2"></i> OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div aria-hidden="true" aria-labelledby="errorModalLabel" class="modal fade" id="errorModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-3 shadow-lg">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-danger" id="errorModalLabel">
+                        <i class="fas fa-exclamation-triangle me-2"></i> Error
+                    </h5>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="fs-5 text-center">
+                        <i class="fas fa-times-circle"></i> Sorry, this school is unpublished at the moment, please try again later.
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button class="btn btn-danger btn-lg" id="errorModalOkButton" data-bs-dismiss="modal" type="button">
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div aria-hidden="true" aria-labelledby="confirmationModalLabel" class="modal fade" id="confirmationModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-3 shadow-lg">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-warning" id="confirmationModalLabel">
+                        <i class="fas fa-exclamation-circle me-2"></i> Confirm Action
+                    </h5>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="fs-5 text-center">
+                        <i class="fas fa-question-circle"></i> Are you sure you want to proceed?
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button class="btn btn-secondary btn-lg" data-bs-dismiss="modal" type="button">Cancel</button>
+                    <button class="btn btn-success btn-lg" id="confirmAction" type="button">Yes, Proceed</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+
+            $(document).ready(function () {
+                let actionType = ''; // 'enroll' or 'unenroll'
+                let schoolId = null; // Will store the school id for action
+
+                // Enroll Button Click
+                $('#enrollBtn').click(function () {
+                    schoolId = $(this).data('school-id');
+                    actionType = 'enroll'; // Set action to enroll
+                    $('#confirmationModal').modal('show'); // Show confirmation modal
+                });
+
+                // Unenroll Button Click
+                $('#unenrollBtn').click(function () {
+                    schoolId = $(this).data('school-id');
+                    actionType = 'unenroll'; // Set action to unenroll
+                    $('#confirmationModal').modal('show'); // Show confirmation modal
+                });
+
+                // Confirm the action (enroll/unenroll) from the modal
+                $('#confirmAction').click(function () {
+                    $('#confirmationModal').modal('hide'); // Close the confirmation modal
+
+                    // Perform the AJAX call based on the action type
+                    if (actionType === 'enroll') {
+                        $.ajax({
+                            url: '/kss/my-enrollments/enroll-parent',
+                            type: 'POST',
+                            contentType: 'application/json',
+                            data: JSON.stringify({schoolId: schoolId}),
+                            success: function (response) {
+                                $('#enrollModal').modal('show'); // Show success modal for enroll
+                            },
+                            error: function (xhr, status, error) {
+                                $('#errorModal').modal('show'); // Show error modal on failure
+                            }
+                        });
+                    } else if (actionType === 'unenroll') {
+                        $.ajax({
+                            url: '/kss/my-enrollments/unenroll-parent',
+                            type: 'DELETE',
+                            contentType: 'application/json',
+                            data: JSON.stringify({schoolId: schoolId}),
+                            success: function (response) {
+                                $('#unenrollModal').modal('show'); // Show success modal for unenroll
+                            },
+                            error: function (xhr, status, error) {
+                                $('#errorModal').modal('show'); // Show error modal on failure
+                            }
+                        });
+                    }
+                });
+
+                // If the user clicks "OK" on the error modal, perform the same action as the reject button (unenroll)
+                $('#errorModalOkButton').click(function () {
+                    // Perform the unenroll action
+                    $.ajax({
+                        url: '/kss/my-enrollments/unenroll-parent',
+                        type: 'DELETE',
+                        contentType: 'application/json',
+                        data: JSON.stringify({schoolId: schoolId}),
+                        success: function (response) {
+                            location.reload();
+                        },
+                        error: function (xhr, status, error) {
+                            alert('Error unenrolling.'); // Fallback error handling
+                        }
+                    });
+                });
+
+                $('#enrollModalOkButton').click(function () {
+                    location.reload(); // Reload the page after enrolling
+                });
+
+                $('#unenrollModalOkButton').click(function () {
+                    location.reload(); // Reload the page after unenrolling
+                });
+            });
+
+
+
+    </script>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Email Send Success</title>
+    <link href="/bootstrap-5.3.5/dist/css/bootstrap.min.css" media="screen" rel="stylesheet"
+          th:href="@{/bootstrap-5.3.5/dist/css/bootstrap.min.css}"/>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f8f9fa;
+        }
+
+        .card {
+            max-width: 450px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .checkmark {
+            font-size: 50px;
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card text-center p-4">
+    <div class="card-body">
+        <div class="checkmark">✔</div>
+        <h4 class="card-title mt-3">Email Sent!</h4>
+        <p class="card-text text-muted">
+            A link has been sent to your email.<br>
+            Please check your email to update your password.
+        </p>
+        <a class="btn btn-primary mt-3" th:href="@{/login}">Return to Home</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/publicWeb-layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Request</title>
+
+    <link href="../../static/css/request.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/request.css}"/>
+
+
+    <link href="/bootstrap-5.3.5/dist/css/bootstrap.min.css" media="screen" rel="stylesheet"
+          th:href="@{/bootstrap-5.3.5/dist/css/bootstrap.min.css}"/>
+    <script src="../static/bootstrap-5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+<body>
+<th:block layout:fragment="content">
+
+    <div class="request_content">
+        <h2 class="text-center mb-4 text-success fw-bold">My Request</h2>
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th scope="col"><h4 class="text-success text-center fw-bold">Your Requests</h4></th>
+                <th scope="col"><h4 class="text-success text-center fw-bold">School Information</h4></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <!--        ================================ Request Detail ===============================-->
+                <td>
+                    <div class="mb-3 p-3 border-bottom" th:each="request : ${requests}">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="card-title">Request #<span th:text="${request.id}"></span></h5>
+                            <span class="text-muted"
+                                  th:text="${#dates.format(request.requestDate, 'MMM dd, yyyy hh:mm a')}"></span>
+                        </div>
+                        <div class="text-end">
+                            <!-- Button trigger modal -->
+                            <button class="btn btn-outline-success" data-bs-toggle="modal"
+                                    th:attr="data-bs-target='#modal-' + ${request.id}"
+                                    type="button">
+                                Detail
+                            </button>
+
+                            <!-- Modal -->
+                            <div aria-hidden="true" aria-labelledby="staticBackdropLabel" class="modal fade"
+                                 data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+                                 th:id="'modal-' +${request.id}">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h1 class="modal-title fs-5" id="staticBackdropLabel">Request Detail</h1>
+                                            <button aria-label="Close" class="btn-close" data-bs-dismiss="modal"
+                                                    type="button"></button>
+                                        </div>
+                                        <div class="modal-body text-start">
+                                            <p><strong>Full Name:</strong> <span disabled
+                                                                                 th:text="${request.fullName}"></span>
+                                            </p>
+                                            <p><strong>Email:</strong> <span disabled th:text="${request.email}"></span>
+                                            </p>
+                                            <p><strong>Phone:</strong> <span disabled
+                                                                             th:text="${request.phoneNumber}"></span>
+                                            </p>
+                                            <p><strong>Inquiry:</strong></p>
+                                            <div class="inquiry-container">
+                                                <textarea class="inquiry-content" disabled
+                                                          style="width: 98%; height: 5rem" th:text="${request.notes}"></textarea>
+                                            </div>
+                                            <br>
+                                            <p><strong>School's Response:</strong></p>
+                                            <div class="inquiry-container">
+                                                <textarea class="inquiry-content" disabled
+                                                          style="width: 98%; height: 7rem"
+                                                          th:class="${#strings.isEmpty(request.answers) ? 'text-primary' : 'text-success text-primary'}"
+                                                          th:text="${#strings.isEmpty(request.answers) ? 'School is resolving. Please check back later.' : request.answers}">
+                                                </textarea>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button class="btn btn-success" data-bs-dismiss="modal" type="button">
+                                                Close
+                                            </button>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button
+                                    disabled
+                                    th:class="${request.counsellingRequest.requestStatus.requestStatusName == 'Closed' ? 'btn btn-success' : 'btn btn-secondary'}"
+                                    th:text="${request.counsellingRequest.requestStatus.requestStatusName}">
+                            </button>
+                        </div>
+
+                        <p><strong>Full Name:</strong> <span th:text="${request.fullName}"></span></p>
+                        <p><strong>Email:</strong> <span th:text="${request.email}"></span></p>
+                        <p><strong>Phone:</strong> <span th:text="${request.phoneNumber}"></span></p>
+
+
+                        <p><em>Our staff will contact with you within 24 hrs. If you need urgent assistance, please
+                            contact us via our hotline: <a href="tel:0373972327"
+                                                           style="color: #72e178; text-decoration: underline;"
+                                                           th:text="${request.counsellingRequest.school.schoolDetail.phoneNumber}"></a></em>
+                        </p>
+
+
+                    </div>
+                <td>
+                    <div class="mb-3 p-3 border-bottom" th:each="request : ${requests}">
+                        <a class="text-decoration-none"
+                           th:href="@{'/public/school/' + ${request.counsellingRequest.school.id}}">
+                            <h2 class="school-title"
+                                th:text="${schoolDetails.containsKey(request.counsellingRequest.school.id) ?
+                                    schoolDetails.get(request.counsellingRequest.school.id).schoolName : 'Không tìm thấy'}">
+                            </h2>
+                        </a>
+
+                        <p><strong>Address:</strong>
+                            <span th:if="${schoolDetails.containsKey(request.counsellingRequest.school.id)
+                                    and schoolDetails.get(request.counsellingRequest.school.id).school != null
+                                    and schoolDetails.get(request.counsellingRequest.school.id).school.address != null
+                                    and schoolDetails.get(request.counsellingRequest.school.id).school.address.addressDetail != null}"
+                                  th:text="${schoolDetails.get(request.counsellingRequest.school.id).school.address.addressDetail.houseNum}">
+                            </span>
+                            <span th:unless="${schoolDetails.containsKey(request.counsellingRequest.school.id)}">N/A</span>
+                        </p>
+                        <!--                        <p><strong>Website:</strong>-->
+                        <!--                            <span th:text="${schoolDetails.containsKey(request.counsellingRequest.school.id) ?-->
+                        <!--                      schoolDetails.get(request.counsellingRequest.school.id).website : 'N/A'}">-->
+                        <!--      </span>-->
+                        <!--                        </p>-->
+                        <p><strong>Tuition Fee:</strong>
+                            <th:block th:if="${schoolDetails.containsKey(request.counsellingRequest.school.id)
+                        and schoolDetails.get(request.counsellingRequest.school.id).school != null
+                        and schoolDetails.get(request.counsellingRequest.school.id).school.childReceivings != null}">
+                                <th:block
+                                        th:each="childReceiving : ${schoolDetails.get(request.counsellingRequest.school.id).school.childReceivings}">
+                                    <span th:text="${childReceiving.feeRange}"></span>
+                                </th:block>
+                            </th:block>
+                        </p>
+
+                        <p><strong>Admission Age:</strong>
+                            <th:block th:if="${schoolDetails.containsKey(request.counsellingRequest.school.id)
+                        and schoolDetails.get(request.counsellingRequest.school.id).school != null
+                        and schoolDetails.get(request.counsellingRequest.school.id).school.childReceivings != null}">
+                                <th:block
+                                        th:each="childReceiving : ${schoolDetails.get(request.counsellingRequest.school.id).school.childReceivings}">
+                                    <span th:text="${childReceiving.childAge.childAgeRange}"></span>
+                                </th:block>
+                            </th:block>
+                        </p>
+
+                        <p><strong>Average Rating:</strong>
+                            <span th:if="${averageRatings[request.counsellingRequest.school.id] != null}">
+                                    <!-- Display the average rating and stars -->
+                                    <span th:text="${#numbers.formatDecimal(averageRatings[request.counsellingRequest.school.id], 1, 1)}"></span>⭐ / 5⭐
+                                </span>
+                            <span th:unless="${averageRatings[request.counsellingRequest.school.id] != null}">N/A</span>
+                        </p>
+                    </div>
+                </td>
+
+            </tr>
+
+            </tbody>
+        </table>
+
+
+        <!--  </div>-->
+        <!--  <div class="text-center mt-4">-->
+        <!--    <a th:href="@{/home}" class="btn btn-success btn-back-home">Back to Home</a>-->
+    </div>
+    <!-- Message for no requests -->
+    <div th:if="${requests.isEmpty()}">
+        <p class="text-center text-danger"><strong>You have not submitted any requests yet!</strong></p>
+    </div>
+
+    <!-- Pagination (only show when there are requests) -->
+    <div th:if="${not requests.isEmpty()}">
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                <!-- Previous Page Button -->
+                <li class="page-item" th:classappend="${currentPage == 1} ? 'disabled'">
+                    <a class="page-link" th:href="@{/my-requests(page=${currentPage - 1})}">&laquo; Previous</a>
+                </li>
+
+                <!-- Page Number Links -->
+                <li class="page-item" th:classappend="${i == currentPage} ? 'active'"
+                    th:each="i : ${#numbers.sequence(1, totalPages)}">
+                    <a class="page-link" th:href="@{/my-requests(page=${i})}" th:text="${i}"></a>
+                </li>
+
+                <!-- Next Page Button -->
+                <li class="page-item" th:classappend="${currentPage == totalPages} ? 'disabled'">
+                    <a class="page-link" th:href="@{/my-requests(page=${currentPage + 1})}">Next &raquo;</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <script>
+
+        const myModal = document.getElementById('myModal')
+        const myInput = document.getElementById('myInput')
+
+        myModal.addEventListener('shown.bs.modal', () => {
+            myInput.focus()
+        })
+
+
+    </script>
+</th:block>
+<!--  ===============================-->
+
+</body>
+</html>

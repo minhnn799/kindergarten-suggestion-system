@@ -1,0 +1,85 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.school-card {
+    display: flex;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+    align-items: center;
+    height: 21rem;
+}
+
+.school-image {
+    width: 200px;
+    height: 150px;
+    border-radius: 10px;
+    margin-right: 20px;
+}
+
+.school-info {
+    flex: 1;
+}
+
+.school-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #28a745;
+}
+
+.facilities span {
+    display: inline-block;
+    background: #e3f2fd;
+    color: #007bff;
+    padding: 5px 10px;
+    margin: 5px 5px 0 0;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.rating {
+    color: gold;
+}
+
+.sidebar {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    height: 21rem;
+}
+
+.sidebar p {
+    font-weight: bold;
+    padding-top: 1.5rem;
+}
+
+.btn-primary, .btn-info {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Status Button Styling */
+.enrollment-status-btn {
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 5px;
+    color: white;
+    border: none;
+}
+
+.enrollment-status-btn:disabled {
+    cursor: not-allowed;
+}

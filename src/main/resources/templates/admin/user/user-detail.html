@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta charset="UTF-8">
+    <title>Create User</title>
+
+    <link href="../../static/css/add-new-school.css" media="screen" rel="stylesheet"
+          th:href="@{/css/add-new-school.css}"/>
+    <link href="../../static/css/view-user-detail.css" media="screen" rel="stylesheet"
+          th:href="@{/css/view-user-detail.css}"/>
+
+    <link href="../../static/css/breadcrumb.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/breadcrumb.css}"/>
+
+
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div id="popup-trigger-edit-user" th:attr="data-success=${editUserSuccess}"></div>
+    <div class="content">
+        <!-- BreadCrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/admin/user/list}">User Management</a></li>
+                <li aria-current="page" class="breadcrumb-item active">User Detail</li>
+            </ol>
+        </nav>
+
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Main Content -->
+                <div class="main-content">
+                    <div class="form-container">
+                        <div class="title">
+                            <h1>User Detail</h1>
+                        </div>
+                        <div class="UserDetail">
+                            <div class="alert alert-success" th:if="${message != null}">
+                                <p th:text="${message}"></p>
+                            </div>
+
+                            <div class="alert alert-danger" th:if="${error != null}">
+                                <p th:text="${error}"></p>
+                            </div>
+                            <div class="UserDetail_element">
+                                <strong>FullName: </strong>
+                                <span class="form-control" th:text="${user.user.fullName}"></span>
+                            </div>
+                            <div class="UserDetail_element">
+                                <strong>Email</strong>
+                                <span class="form-control" th:text="${user.user.email}"></span>
+                            </div>
+                            <div class="UserDetail_element">
+                                <strong>DOB</strong>
+                                <span class="form-control" th:text="${user.user.dob}"></span>
+                            </div>
+                            <div class="UserDetail_element">
+                                <strong>Phone No</strong>
+                                <span class="form-control" th:text="${user.user.phoneNumber}"></span>
+                            </div>
+                            <div class="UserDetail_element">
+                                <strong>Role</strong>
+                                <span class="form-control" th:text="${#strings.listJoin(user.user.roles, ', ')}"></span>
+                            </div>
+                            <div class="UserDetail_element">
+                                <strong>Status</strong>
+                                <span class="form-control" th:text="${user.user.status}"></span>
+                            </div>
+                        </div>
+                        <div class="button row text-right mt-2">
+                            <form class="deactivate_form col-10" method="post"
+                                  th:action="@{/admin/user/{id}/change-status(id=${user.user.id})}">
+                                <input name="_method" type="hidden" value="POST"/>
+                                <button class="deactivate-btn btn btn-secondary ml-3"
+                                        th:text="${user.user.status.statusName == 'Activated' ? 'Deactivate' : 'Activate'}"
+                                        type="submit"></button>
+                            </form>
+
+                            <div class="col">
+
+                                <button class="cancel-btn btn btn-secondary"
+                                        th:onclick="'window.location.href=\'/kss/admin/user/list\''"
+                                        type="button">
+                                    Cancel
+                                </button>
+                                <!--                    <p>User ID: <span th:text="${user.user.id}"></span></p>-->
+                                <button class="edit-btn btn btn-success"
+                                        th:onclick="'window.location.href=\'/kss/admin/user/edit/' + ${user.user.id} +'\''"
+                                        type="button">
+                                    Edit
+                                </button>
+                                <!--                                <form method="get" th:action="@{/admin/user/edit/{id}(id=${user.user.id})}">-->
+                                <!--                                    <button type="submit" class="edit-btn btn btn-success">Edit</button>-->
+                                <!--                                </form>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editSuccessModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content rounded-3 shadow-sm">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-success" id="editSuccessModalLabel">
+                        <i class="fas fa-check-circle me-2"></i> Success
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="fs-5">
+                        <i class="fas fa-thumbs-up"></i> User has been edited successfully.
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-success btn-sm" data-bs-dismiss="modal">
+                        <i class="fas fa-check-circle me-2"></i> OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+       document.addEventListener('DOMContentLoaded', function () {
+           const trigger = document.getElementById('popup-trigger-edit-user');
+           const showSuccess = trigger?.dataset.success === 'true';
+
+           if(showSuccess) {
+               $('#editSuccessModal').modal('show');
+           }
+       });
+    </script>
+</th:block>
+</body>
+</html>

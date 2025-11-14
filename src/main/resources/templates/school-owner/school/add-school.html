@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/school-owner-layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New School</title>
+
+    <link href="../../../static/css/add-new-school.css" media="screen" rel="stylesheet"
+          th:href="@{/css/add-new-school.css}"/>
+
+    <link href="../../../static/css/breadcrumb.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/breadcrumb.css}"/>
+
+    <script th:src="@{/js/add-new-school.js}"></script>
+    <style>
+        input[type="radio"]:checked, input[type="checkbox"]:checked {
+            background-color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div class="content">
+
+        <!-- BreadCrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/owner/school/list}">School Management</a></li>
+                <li aria-current="page" class="breadcrumb-item active">Add New School</li>
+            </ol>
+        </nav>
+
+
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Main Content -->
+                <div class="main-content">
+                    <div class="form-container">
+                        <div class="title">
+                            <h1>Add New School</h1>
+                        </div>
+                        <form enctype="multipart/form-data" id="addSchoolForm" method="post" name="addSchoolForm"
+                              th:action="@{/owner/school/add}" th:object="${schoolDTO}">
+                            <!-- School Name and School Type on the same row -->
+
+
+                            <!-- Hidden fields -->
+                            <input id="statusField" name="statusId" th:value="${statusId != null ? statusId : 1}"
+                                   type="hidden">
+
+                            <input name="imageFolder" type="hidden" value="">
+                            <input id="ownerId" name="ownerId" type="hidden" value="">
+
+                            <!-- School Name & Type -->
+                            <div class="form-field row">
+                                <div class="col-md-6">
+                                    <label th:for="*{schoolName}">School Name <span style="color: red;">*</span></label>
+                                    <input class="form-control"
+                                           oninput="this.value = this.value.replace(/[^a-zA-ZÀ-ỹ\s]/g, '')"
+                                           placeholder="Enter School Name Here"
+                                           th:field="*{schoolName}"
+                                           type="text">
+                                    <div class="error" th:errors="*{schoolName}"
+                                         th:if="${#fields.hasErrors('schoolName')}"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label th:for="*{typeId}">School Type <span style="color: red;">*</span></label>
+                                    <select class="form-control" th:field="*{typeId}" name="typeId">
+                                        <option value="">Select a category...</option>
+                                        <!-- Options are dynamically populated with JS -->
+                                    </select>
+                                    <div class="error" th:errors="*{typeId}" th:if="${#fields.hasErrors('typeId')}"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-field row">
+                                <div class="col-md-6">
+                                    <label th:for="*{phoneNumber}">Phone Number <span
+                                            style="color: red;">*</span></label>
+                                    <input class="form-control" oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                           pattern="^0[0-9]{9}$"
+                                           maxlength="10"
+                                           placeholder="Enter Phone Number Here"
+                                           th:field="*{phoneNumber}"
+                                           title="Phone number must start from 0 and the length is 10"
+                                           type="text">
+                                    <div class="error" th:errors="*{phoneNumber}"
+                                         th:if="${#fields.hasErrors('phoneNumber')}"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label th:for="*{email}">Email <span style="color: red;">*</span></label>
+                                    <input class="form-control" placeholder="Enter Email Here" th:field="*{email}"
+                                           type="text">
+                                    <div class="error" th:errors="*{email}"
+                                         th:if="${#fields.hasErrors('email')}"></div>
+                                </div>
+                            </div>
+
+                            <!-- Address Section -->
+                            <div class="form-field row">
+                                <label class="col-md-12">Address <span style="color: red;">*</span></label>
+                                <div class="col-md-3">
+                                    <label th:for="*{cityProvinceId}"></label>
+                                    <select class="form-control" th:field="*{cityProvinceId}">
+                                        <option value="">Select a city</option>
+                                        <option th:each="city : ${cityProvinces}" th:text="city.name"
+                                                th:value="${city.id}"></option>
+                                    </select>
+                                    <div class="error" th:errors="*{cityProvinceId}"
+                                         th:if="${#fields.hasErrors('cityProvinceId')}"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label th:for="*{districtId}"></label>
+                                    <select class="form-control" th:field="*{districtId}">
+                                        <option value="">Select a district</option>
+                                    </select>
+                                    <div class="error" th:errors="*{districtId}"
+                                         th:if="${#fields.hasErrors('districtId')}"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label th:for="*{wardId}"></label>
+                                    <select class="form-control" th:field="*{wardId}">
+                                        <option value="">Select a ward</option>
+                                    </select>
+                                    <div class="error" th:errors="*{wardId}"
+                                         th:if="${#fields.hasErrors('wardId')}"></div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label th:for="*{houseNumber}"></label>
+                                    <input class="form-control" placeholder="Enter Specific Address Here"
+                                           th:field="*{houseNumber}"
+                                           type="text">
+                                    <div class="error" th:errors="*{houseNumber}"
+                                         th:if="${#fields.hasErrors('houseNumber')}"></div>
+                                </div>
+                            </div>
+
+                            <!-- Child-receiving age and Education method -->
+                            <div class="form-field row">
+                                <div class="col-md-4">
+                                    <label th:for="*{methodId}">Education method <span style="color: red;">*</span></label>
+                                    <select class="form-control" th:field="*{methodId}" name="methodId">
+                                        <option value="">Select a category...</option>
+                                    </select>
+                                    <div class="error" th:errors="*{methodId}" th:if="${#fields.hasErrors('methodId')}"></div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label th:for="*{selectedChildAgeGroup}">Child-receiving age <span style="color: red;">*</span></label>
+                                    <select class="form-control" th:field="*{selectedChildAgeGroup}" name="selectedChildAgeGroup">
+                                        <option value="">Select a category...</option>
+                                    </select>
+                                    <div class="error" th:errors="*{selectedChildAgeGroup}" th:if="${#fields.hasErrors('selectedChildAgeGroup')}"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label th:for="*{feePerMonth}">Fee/month (VND) <span
+                                            style="color: red;">*</span></label>
+                                    <input class="form-control"
+                                           placeholder="Enter Fee Here"
+                                           oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                           th:field="*{feePerMonth}"
+                                           type="text"
+                                           title="Fee must be a number between 1 and 999,999,999"
+                                           maxlength="18"
+                                           required>
+                                    <div class="error" th:errors="*{feePerMonth}"
+                                         th:if="${#fields.hasErrors('feePerMonth')}"></div>
+                                </div>
+                            </div>
+
+                            <!-- Facilities and Utilities -->
+                            <div class="facilities row">
+                                <p class="col-md-12">Facilities</p>
+                                <div class="col-md-4">
+                                    <label><input th:field="*{selectedFacilityIds}" type="checkbox" value="1"> Outdoor
+                                        playground</label>
+                                    <label><input th:field="*{selectedFacilityIds}" type="checkbox" value="2">
+                                        Camera</label>
+                                    <label><input th:field="*{selectedFacilityIds}" type="checkbox" value="3"> Swimming
+                                        pool</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label><input th:field="*{selectedFacilityIds}" type="checkbox" value="4">
+                                        Library</label>
+                                    <label><input th:field="*{selectedFacilityIds}" type="checkbox" value="5"> Cafeteria</label>
+                                    <label><input th:field="*{selectedFacilityIds}" type="checkbox" value="6"> Musical
+                                        room</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label><input th:field="*{selectedFacilityIds}" type="checkbox" value="7"> PE
+                                        room</label>
+                                    <label><input th:field="*{selectedFacilityIds}" type="checkbox" value="8"> STEM room</label>
+                                </div>
+                                <div class="error" th:errors="*{selectedFacilityIds}"
+                                     th:if="${#fields.hasErrors('selectedFacilityIds')}"></div>
+                            </div>
+                            <div class="utilities row">
+                                <p class="col-md-12">Utilities</p>
+                                <div class="col-md-4">
+                                    <label><input th:field="*{selectedUtilityIds}" type="checkbox" value="1"> School bus</label>
+                                    <label><input th:field="*{selectedUtilityIds}" type="checkbox" value="5"> Health
+                                        check</label>
+                                    <label><input th:field="*{selectedUtilityIds}" type="checkbox" value="6"> Picnic
+                                        Activities</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label><input th:field="*{selectedUtilityIds}" type="checkbox" value="2"> Breakfast</label>
+                                    <label><input th:field="*{selectedUtilityIds}" type="checkbox" value="3"> After
+                                        school care</label>
+                                    <label><input th:field="*{selectedUtilityIds}" type="checkbox" value="4"> Saturday
+                                        class</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label><input th:field="*{selectedUtilityIds}" type="checkbox" value="7"> E-Contact
+                                        book</label>
+                                </div>
+                                <div class="error" th:errors="*{selectedFacilityIds}"
+                                     th:if="${#fields.hasErrors('selectedFacilityIds')}"></div>
+                            </div>
+
+                            <!-- School Introduction and Image -->
+                            <div class="form-field row">
+                                <label style="margin-top: 1rem" th:for="*{schoolIntroduction}">School
+                                    Introduction</label>
+                                <textarea class="form-control" placeholder="Enter Text Here..."
+                                          style="height: 10.5rem" th:field="*{schoolIntroduction}"></textarea>
+                                <div class="error" th:errors="*{schoolIntroduction}"
+                                     th:if="${#fields.hasErrors('schoolIntroduction')}"></div>
+                            </div>
+
+                            <div class="form-field row">
+                                <label class="col-md-12">School Image <span style="color: red;">*</span></label>
+                                <!-- Hàng để hiển thị các ảnh đã upload -->
+                                <div class="image-preview-container col-md-12" id="image-preview-container"></div>
+
+                                <div class="upload-container col-md-12">
+                                    <button class="btn btn-primary" id="upload-btn" type="button">Upload file</button>
+                                    <input accept="image/png, image/jpeg, image/gif" id="file-upload" multiple
+                                           style="display: none"
+                                           th:field="*{schoolImages}" type="file"/>
+                                    <br>
+                                    <p class="upload-instructions">PNG, JPG, GIF up to 5MB</p>
+                                    <div class="error" th:errors="*{schoolImages}"
+                                         th:if="${#fields.hasErrors('schoolImages')}"></div>
+                                </div>
+                            </div>
+
+                            <!-- Form Buttons -->
+                            <div class="form-buttons row">
+                                <div class="col-md-12 text-right">
+                                    <button class="cancel btn btn-outline-success"
+                                            th:onclick="'window.location.href=\'/kss/owner/school/list\''"
+                                            type="button">Cancel
+                                    </button>
+<!--                                    <button class="save-draft btn btn-success" id="save-draft" type="button">Save-->
+<!--                                        draft-->
+<!--                                    </button>-->
+                                    <button class="submit btn btn-success" id="submit-btn" type="submit">Submit</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</th:block>
+</body>
+</html>

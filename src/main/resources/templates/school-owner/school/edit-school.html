@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/school-owner-layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit School</title>
+
+    <link href="../../../static/css/edit-school.css" media="screen" rel="stylesheet" th:href="@{/css/edit-school.css}"/>
+
+    <link href="../../../static/css/breadcrumb.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/breadcrumb.css}"/>
+
+    <script src="/bootstrap-5.3.5/dist/js/bootstrap.bundle.min.js"
+            th:src="@{/bootstrap-5.3.5/dist/js/bootstrap.bundle.min.js}"></script>
+
+
+    <script th:src="@{/js/edit-school.js}"></script>
+    <style>
+        input[type="radio"]:checked, input[type="checkbox"]:checked {
+            background-color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div class="content">
+
+        <!-- BreadCrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/owner/school/list}">School Management</a></li>
+                <li aria-current="page" class="breadcrumb-item active">Edit School</li>
+            </ol>
+        </nav>
+
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Main Content -->
+                <div class="main-content">
+                    <div class="form-container">
+                        <div class="title">
+                            <h1>Edit School</h1>
+                        </div>
+                        <form enctype="multipart/form-data" method="post" id="editSchoolForm" name="editSchoolForm"
+                              th:action="@{/owner/school/{schoolId}/edit(schoolId=${schoolDTO.school.id})}"
+                              th:object="${schoolDTO}">
+                            <input name="_method" type="hidden" value="POST"/>
+                            <!-- School Name and School Type on the same row -->
+
+                            <!-- Hidden fields -->
+                            <input id="statusField" name="statusId"
+                                   th:value="${schoolDTO.schoolStatus != null ? schoolDTO.schoolStatus.id : 2}"
+                                   type="hidden">
+                            <input name="imageFolder" type="hidden" value="">
+                            <input id="ownerId" name="ownerId" th:field="*{school.owner.id}" type="hidden">
+                            <input th:field="*{school.id}" th:if="${schoolDTO != null}" type="hidden"/>
+
+                            <!-- School Name & Type -->
+                            <div class="form-field row">
+                                <div class="col-md-6">
+                                    <label th:for="schoolName">School Name <span class="text-danger">*</span></label>
+                                    <label>
+                                        <input class="form-control" placeholder="Enter School Name Here" required
+                                               th:field="*{schoolName}" type="text"/>
+                                    </label>
+                                    <div class="error" th:errors="*{schoolName}"
+                                         th:if="${#fields.hasErrors('schoolName')}"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label>School Type <span class="text-danger">*</span>
+                                        <select class="form-control" required th:field="*{typeId}">
+                                            <option th:each="type : ${schoolTypes}"
+                                                    th:selected="${type.id == schoolDTO.typeId}"
+                                                    th:text="${type.typeName}"
+                                                    th:value="${type.id}">
+                                            </option>
+                                        </select>
+                                    </label>
+                                    <div class="error" th:errors="*{typeId}"
+                                         th:if="${#fields.hasErrors('typeId')}"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-field row">
+                                <div class="col-md-6">
+                                    <label th:for="phoneNumber">Phone Number <span class="text-danger">*</span></label>
+                                    <input class="form-control"
+                                           required
+                                           th:field="*{phoneNumber}"
+                                           oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                           pattern="^0[0-9]{9}$"
+                                           maxlength="10"
+                                           title="Phone number must start from 0 and the length is 10"
+                                           type="text"/>
+                                    <div class="error" th:errors="*{phoneNumber}"
+                                         th:if="${#fields.hasErrors('phoneNumber')}"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label th:for="email">Email <span class="text-danger">*</span></label>
+                                    <input class="form-control" required th:field="*{email}" type="email"/>
+                                    <div class="error" th:errors="*{email}"
+                                         th:if="${#fields.hasErrors('email')}"></div>
+                                </div>
+                            </div>
+
+                            <!-- Address Section -->
+                            <div class="form-field row">
+                                <label class="col-md-12">Address </label>
+                                <div class="col-md-3">
+                                    <label th:for="cityProvinceId">City/Province <span
+                                            class="text-danger">*</span></label>
+                                    <select class="form-control" required th:field="*{cityProvinceId}">
+                                        <option th:each="cityProvince : ${cityProvinces}"
+                                                th:selected="${schoolDTO.cityProvinceId == cityProvince.id}"
+                                                th:text="${cityProvince.cityProvinceName}"
+                                                th:value="${cityProvince.id}"></option>
+                                    </select>
+                                    <div class="error" th:errors="*{cityProvinceId}"
+                                         th:if="${#fields.hasErrors('cityProvinceId')}"></div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label th:for="districtId">District <span class="text-danger">*</span></label>
+                                    <select class="form-control" required th:field="*{districtId}">
+                                        <option th:each="district : ${districts}"
+                                                th:selected="${schoolDTO.districtId == district.id}"
+                                                th:text="${district.districtName}"
+                                                th:value="${district.id}"></option>
+                                    </select>
+                                    <div class="error" th:errors="*{districtId}"
+                                         th:if="${#fields.hasErrors('districtId')}"></div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label th:for="wardId">Ward <span class="text-danger">*</span></label>
+                                    <select class="form-control" required th:field="*{wardId}">
+                                        <option th:each="ward : ${wards}" th:selected="${schoolDTO.wardId == ward.id}"
+                                                th:text="${ward.wardName}"
+                                                th:value="${ward.id}"></option>
+                                    </select>
+                                    <div class="error" th:errors="*{wardId}"
+                                         th:if="${#fields.hasErrors('wardId')}"></div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label th:for="houseNumber">House Number <span class="text-danger">*</span></label>
+                                    <input class="form-control" required th:field="*{houseNumber}" type="text"/>
+                                    <div class="error" th:errors="*{houseNumber}"
+                                         th:if="${#fields.hasErrors('houseNumber')}"></div>
+                                </div>
+                            </div>
+
+                            <!-- Child-receiving age and Education method -->
+                            <div class="form-field row">
+                                <div class="col-md-4">
+                                    <label th:for="methodId">Education Method <span class="text-danger">*</span></label>
+                                    <select class="form-control" required th:field="*{methodId}">
+                                        <option th:each="method : ${eduMethods}"
+                                                th:selected="${schoolDTO.methodId == method.id}"
+                                                th:text="${method.methodName}"
+                                                th:value="${method.id}"></option>
+                                    </select>
+                                    <div class="error" th:errors="*{methodId}"
+                                         th:if="${#fields.hasErrors('methodId')}"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label th:for="selectedChildAgeGroup">Child-receiving age <span class="text-danger">*</span></label>
+                                    <select class="form-control" required th:field="*{selectedChildAgeGroup}"
+                                            type="text">
+                                        <option th:each="childage : ${childAges}"
+                                                th:selected="schoolDTO.selectedChildAgeGroup == childage.id"
+                                                th:text="${childage.childAgeRange}"
+                                                th:value="${childage.id}"></option>
+                                    </select>
+                                    <div class="error" th:errors="*{selectedChildAgeGroup}"
+                                         th:if="${#fields.hasErrors('selectedChildAgeGroup')}"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label th:for="feePerMonth">Fee/month (VND) <span
+                                            class="text-danger">*</span></label>
+                                    <input class="form-control" required th:field="*{feePerMonth}"
+                                           th:value="${#numbers.formatDecimal(schoolDTO.feePerMonth, 0, 0)}"
+                                           type="text"
+                                           oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                           maxlength="18"
+                                           title="Fee must be a number between 1 and 999,999,999"/>
+                                    <div class="error" th:errors="*{feePerMonth}"
+                                         th:if="${#fields.hasErrors('feePerMonth')}"></div>
+                                </div>
+                            </div>
+
+                            <!-- Facilities and Utilities -->
+                            <div class="facilities row">
+                                <p class="col-md-12">Facilities <span class="text-danger">*</span></p>
+                                <div class="col-md-4">
+                                    <label><input
+                                            th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(1)}"
+                                            th:field="*{selectedFacilityIds}" type="checkbox"
+                                            value="1">
+                                        Outdoor playground</label>
+                                    <label><input
+                                            th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(2)}"
+                                            th:field="*{selectedFacilityIds}" type="checkbox"
+                                            value="2">
+                                        Camera</label>
+                                    <label><input
+                                            th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(3)}"
+                                            th:field="*{selectedFacilityIds}" type="checkbox"
+                                            value="3">
+                                        Swimming pool</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label><input
+                                            th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(4)}"
+                                            th:field="*{selectedFacilityIds}" type="checkbox"
+                                            value="4">
+                                        Library</label>
+                                    <label><input
+                                            th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(5)}"
+                                            th:field="*{selectedFacilityIds}" type="checkbox"
+                                            value="5">
+                                        Cafeteria</label>
+                                    <label><input
+                                            th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(6)}"
+                                            th:field="*{selectedFacilityIds}" type="checkbox"
+                                            value="6">
+                                        Musical room</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label><input
+                                            th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(7)}"
+                                            th:field="*{selectedFacilityIds}" type="checkbox"
+                                            value="7">
+                                        PE room</label>
+                                    <label><input
+                                            th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(8)}"
+                                            th:field="*{selectedFacilityIds}" type="checkbox"
+                                            value="8">
+                                        STEM room</label>
+                                </div>
+                                <div class="error" th:errors="*{selectedFacilityIds}"
+                                     th:if="${#fields.hasErrors('selectedFacilityIds')}"></div>
+                            </div>
+                            <div class="utilities row">
+                                <p class="col-md-12">Utilities <span class="text-danger">*</span></p>
+                                <div class="col-md-4">
+                                    <label><input
+                                            th:checked="${schoolDTO.selectedUtilityIds != null and schoolDTO.selectedUtilityIds.contains(1)}"
+                                            th:field="*{selectedUtilityIds}" type="checkbox"
+                                            value="1">
+                                        School bus</label>
+                                    <label><input
+                                            th:checked="${schoolDTO.selectedUtilityIds != null and schoolDTO.selectedUtilityIds.contains(5)}"
+                                            th:field="*{selectedUtilityIds}" type="checkbox"
+                                            value="5">
+                                        Health check</label>
+                                    <label><input
+                                            th:checked="${schoolDTO.selectedUtilityIds != null and schoolDTO.selectedUtilityIds.contains(6)}"
+                                            th:field="*{selectedUtilityIds}" type="checkbox"
+                                            value="6">
+                                        Picnic Activities</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label><input
+                                            th:checked="${schoolDTO.selectedUtilityIds != null and schoolDTO.selectedUtilityIds.contains(2)}"
+                                            th:field="*{selectedUtilityIds}" type="checkbox"
+                                            value="2">
+                                        Breakfast</label>
+                                    <label><input
+                                            th:checked="${schoolDTO.selectedUtilityIds != null and schoolDTO.selectedUtilityIds.contains(3)}"
+                                            th:field="*{selectedUtilityIds}" type="checkbox"
+                                            value="3">
+                                        After school care</label>
+                                    <label><input
+                                            th:checked="${schoolDTO.selectedUtilityIds != null and schoolDTO.selectedUtilityIds.contains(4)}"
+                                            th:field="*{selectedUtilityIds}" type="checkbox"
+                                            value="4">
+                                        Saturday class</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label><input
+                                            th:checked="${schoolDTO.selectedUtilityIds != null and schoolDTO.selectedUtilityIds.contains(7)}"
+                                            th:field="*{selectedUtilityIds}" type="checkbox"
+                                            value="7">
+                                        E-Contact book</label>
+                                </div>
+                                <div class="error" th:errors="*{selectedFacilityIds}"
+                                     th:if="${#fields.hasErrors('selectedFacilityIds')}"></div>
+                            </div>
+
+                            <!-- School Introduction and Image -->
+                            <div class="form-field row">
+                                <label th:for="schoolIntroduction">School Introduction <span
+                                        class="text-danger">*</span></label>
+                                <textarea class="form-control" required th:field="*{schoolIntroduction}"></textarea>
+                                <div class="error" th:errors="*{schoolIntroduction}"
+                                     th:if="${#fields.hasErrors('schoolIntroduction')}"></div>
+                            </div>
+
+                            <div class="form-field row">
+                                <label>School Images <span class="text-danger">*</span></label>
+                                <div class="image-preview-container col-md-12" id="image-preview-container">
+                                    <div class="existing-images" style="display: flex; gap: 10px">
+                                        <div style="position: relative; display: none"
+                                             th:each="image : ${schoolDTO.schoolImages2}">
+                                            <img alt="School Image" class="img-thumbnail"
+                                                 th:src="'/kss' + ${image.imageUrl}"/>
+                                            <button class="btn btn-danger deletebtn"
+                                                    style="padding: 1px 6px;position: absolute; top: 10px; right: 10px"
+                                                    type="button">
+                                                X
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- File input for new images -->
+                                <div class="upload-container col-md-12">
+                                    <button class="btn btn-primary" id="upload-btn" type="button">Upload file</button>
+                                    <input accept="image/png, image/jpeg, image/gif" id="file-upload" multiple
+                                           style="display: none"
+                                           th:field="*{schoolImages}" type="file"/>
+
+                                    <!-- Instructions -->
+                                    <p class="upload-instructions">PNG, JPG, GIF up to 5MB</p>
+                                    <div class="error" th:errors="*{schoolImages}"
+                                         th:if="${#fields.hasErrors('schoolImages')}"></div>
+                                </div>
+                            </div>
+
+                            <!-- Form Buttons -->
+                            <div class="d-flex justify-content-end gap-2 mt-3">
+                                <button class="cancel btn btn-outline-success equal-btn"
+                                        th:onclick="'window.location.href=\'/kss/owner/school/' + ${schoolDTO.school.id} +'\''"
+                                        type="button">
+                                    Cancel
+                                </button>
+                                <button class="save btn btn-success equal-btn" id="save-btn"
+                                        type="submit">
+                                    Save
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</th:block>
+
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/school-owner-layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Review School</title>
+
+    <link media="screen" rel="stylesheet"
+          th:href="@{/css/review-school.css}"/>
+</head>
+<body>
+<th:block layout:fragment="content">
+    <div class="content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/school/list}">School Management</a></li>
+                <li aria-current="page" class="breadcrumb-item active">Review School</li>
+            </ol>
+        </nav>
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="main-content">
+                    <div class="form-container">
+                        <div class="title">
+                            <h1>Review School</h1>
+                        </div>
+
+                        <form method="post" th:action="@{/school/review/approve/{token}(token=${token})}">
+                            <!-- Hidden token field -->
+                            <!--                            <input type="hidden" name="token" th:value="${token}">-->
+
+                            <!-- School Details -->
+                            <div class="form-field row">
+                                <div class="col-md-6">
+                                    <label>School Name</label>
+                                    <input class="form-control" readonly
+                                           th:value="${schoolDTO.schoolDetail.schoolName}" type="text">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>School Type</label>
+                                    <input class="form-control" readonly th:value="${schoolDTO.school.type}"
+                                           type="text">
+                                </div>
+                            </div>
+
+                            <div class="form-field row">
+                                <div class="col-md-6">
+                                    <label>Phone Number</label>
+                                    <input class="form-control" readonly
+                                           th:value="${schoolDTO.schoolDetail.phoneNumber}" type="text">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Email</label>
+                                    <input class="form-control" readonly th:value="${schoolDTO.schoolDetail.email}"
+                                           type="text">
+                                </div>
+                            </div>
+
+                            <div class="form-field row">
+                                <label class="col-md-12">Address</label>
+                                <div class="col-md-3">
+                                    <input class="form-control" readonly
+                                           th:value="${schoolDTO.cityProvince.cityProvinceName}" type="text">
+                                </div>
+                                <div class="col-md-3">
+                                    <input class="form-control" readonly
+                                           th:value="${schoolDTO.district.districtName}" type="text">
+                                </div>
+                                <div class="col-md-3">
+                                    <input class="form-control" readonly th:value="${schoolDTO.ward.wardName}"
+                                           type="text">
+                                </div>
+                                <div class="col-md-3">
+                                    <input class="form-control" readonly
+                                           th:value="${schoolDTO.addressDetail.houseNum}" type="text">
+                                </div>
+                            </div>
+
+                            <div class="form-field row">
+                                <div class="col-md-6">
+                                    <label>Education Method</label>
+                                    <input class="form-control" readonly
+                                           th:value="${schoolDTO.school.method.methodName}" type="text">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>Fee/month (VND)</label>
+                                    <input class="form-control" readonly
+                                           th:value="${schoolDTO.childReceiving.feeRange}" type="text">
+                                </div>
+                            </div>
+
+                            <div class="form-field row">
+                                <label>School Introduction</label>
+                                <textarea class="form-control" readonly
+                                          th:text="${schoolDTO.schoolDetail.schoolIntroduction}"></textarea>
+                            </div>
+
+                            <div class="form-field row">
+                                <label>School Images</label>
+                                <div class="image-preview-container col-md-12" id="image-preview-container">
+                                    <img alt="School Image" class="img-thumbnail"
+                                         th:each="image : ${schoolDTO.schoolImages2}" th:src="${image.imageUrl}">
+                                </div>
+                            </div>
+
+                            <!-- Approve and Reject Buttons -->
+                            <div class="form-buttons row">
+                                <div class="col-md-12 text-right">
+                                    <button class="btn btn-success" name="action" type="submit" value="approve">
+                                        Approve
+                                    </button>
+                                    <button class="btn btn-danger" name="action" type="submit" value="reject">Reject
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>
+
+<script>
+    // You can add JavaScript here if needed, but with this approach, the form is directly handled by the controller
+</script>
+</body>
+</html>

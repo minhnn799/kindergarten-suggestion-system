@@ -1,0 +1,123 @@
+.container {
+    width: 100%;
+    margin: auto;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 1rem;
+    text-align: center;
+    user-select: none; /* Ngăn chặn bôi đen */
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 3rem;
+}
+
+.tab {
+    padding: 12px;
+    text-decoration: none;
+    color: white;
+    background-color: #28a745;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.tab:hover {
+    background-color: #218838;
+    text-decoration: none;
+    user-select: none;
+}
+
+.tab.active {
+    background-color: #1e7e34;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.btn {
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border: none;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border: none;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+/* Hiển thị thông báo lỗi */
+.error {
+    color: #ff4d4d; /* Màu đỏ nổi bật */
+    font-size: 14px;
+    margin-top: 5px;
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Hiệu ứng lỗi hiển thị nhẹ nhàng */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Viền đỏ khi nhập sai */
+input:invalid, textarea:invalid {
+    border: 1px solid #ff4d4d;
+    background-color: #ffe6e6;
+}
+
+/* Định dạng lại success message */
+.success-message {
+    color: #28a745; /* Màu xanh lá */
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+

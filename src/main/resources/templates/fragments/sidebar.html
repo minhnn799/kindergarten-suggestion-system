@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+</head>
+<body>
+<div th:fragment="sidebar">
+    <ul class="sidebar-nav col ">
+        <!-- Nút Back -->
+        <li class="nav-item">
+            <a class="text-decoration-none back-button text-white" th:href="@{/home}">
+                <i class="nav-icon cil-arrow-left"></i> Back to HomePage
+            </a>
+        </li>
+        <hr class="hr">
+
+        <li class="nav-item">
+            <a class="nav-link text-success" th:href="@{/admin/school/list}">
+                <i class="nav-icon cil-speedometer"></i> SCHOOL MANAGEMENT
+            </a>
+        </li>
+        <hr class="hr ">
+        <li class="nav-item ">
+            <a class="nav-link text-success" th:href="@{/admin/user/list}">
+                <i class="nav-icon cil-speedometer"></i> USER MANAGEMENT
+            </a>
+        </li>
+        <hr class="hr">
+        <li class="nav-item">
+            <a class="nav-link text-success" th:href="@{/admin/parents}">
+                <i class="nav-icon cil-speedometer"></i> PARENT MANAGEMENT
+            </a>
+        </li>
+        <hr class="hr">
+    </ul>
+</div>
+</body>
+</html>

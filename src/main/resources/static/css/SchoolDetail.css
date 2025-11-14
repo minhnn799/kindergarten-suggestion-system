@@ -1,0 +1,52 @@
+body {
+    height: 100vh;
+    /*background-color: red;*/
+}
+
+.content_detail1 p {
+    /*padding-top: 2rem;*/
+    padding-bottom: 1rem;
+    margin-left: 2rem;
+
+
+}
+
+.content_detail1 {
+    border: 2px solid green;
+    border-radius: 2rem;
+    margin: 2rem;
+
+}
+
+.content_detail2 {
+    border: 2px solid green;
+    border-radius: 2rem;
+    margin-left: 2rem;
+    margin-right: 2rem;
+
+}
+
+.content_detail2 h3, .content_detail2 p, .content_detail2 span, .content_detail2 ul li {
+    border-radius: 2rem;
+    padding-bottom: 1rem;
+    margin-left: 2rem;
+}
+
+.content_detail {
+    width: 50%;
+}
+
+.image_detail {
+    width: 50%;
+    padding-top: 2rem;
+}
+
+.detail {
+    display: flex;
+
+}
+
+.image_detail img {
+
+    border-radius: 1rem;
+}

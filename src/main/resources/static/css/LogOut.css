@@ -1,0 +1,23 @@
+:root {
+    --LogoutText-color: white;
+    --text-color: #72e178;
+}
+
+.Logout {
+    position: absolute;
+    top: 0;
+    right: 2rem;
+    /*margin-right: 2rem;*/
+    height: 5rem;
+    /*background-color: green;*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Logout_button {
+    background-color: transparent;
+    color: var(--LogoutText-color);
+    font-size: medium;
+    border: none;
+}

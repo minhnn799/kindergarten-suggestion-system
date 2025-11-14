@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta charset="UTF-8">
+    <title>Create User</title>
+
+    <link href="../../static/css/add-new-school.css" media="screen" rel="stylesheet"
+          th:href="@{/css/add-new-school.css}"/>
+
+    <link href="../../static/css/breadcrumb.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/breadcrumb.css}"/>
+
+    <style>
+        input[type="radio"]:checked, input[type="checkbox"]:checked {
+            background-color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div class="content">
+
+        <!-- BreadCrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/admin/user/list}">User Management</a></li>
+                <li aria-current="page" class="breadcrumb-item active">Add New User</li>
+            </ol>
+        </nav>
+
+
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Main Content -->
+                <div class="main-content">
+                    <div class="form-container">
+                        <div class="title">
+                            <h1>Add New User</h1>
+                        </div>
+                        <form method="POST" th:action="@{add}" th:object="${user}">
+                            <!-- Displaying Email Error -->
+                            <div class="alert alert-danger" th:if="${existedEmailError}">
+                                <span class="text-danger" th:text="${existedEmailError}"></span>
+                            </div>
+
+                            <!-- Displaying Phone Error -->
+                            <div class="alert alert-danger" th:if="${existedPhoneError}">
+                                <span th:text="${existedPhoneError}"></span>
+                            </div>
+
+                            <!-- Displaying Role Error -->
+                            <div class="alert alert-danger" th:if="${noRoleError}">
+                                <span th:text="${noRoleError}"></span>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="fullName">Full Name <span
+                                            class="text-danger">*</span></label>
+                                    <input class="form-control" id="fullName"
+                                           oninput="this.value = this.value.replace(/[^a-zA-ZÀ-ỹ\s]/g, '')" required
+                                           th:field="*{fullName}" type="text">
+                                    <div class="text-danger" th:errors="*{fullName}"
+                                         th:if="${#fields.hasErrors('fullName')}"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="email">Email <span
+                                            class="text-danger">*</span></label>
+                                    <input class="form-control" id="email" required th:field="*{email}" type="email">
+                                    <div th:errors="*{email}" th:if="${#fields.hasErrors('email')}"></div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" for="dob">DOB <span class="text-danger">*</span></label>
+                                    <input class="form-control" id="dob" required th:field="*{dob}" type="date">
+                                    <div class="text-danger" th:errors="*{dob}"
+                                         th:if="${#fields.hasErrors('dob')}"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="phone">Phone No. <span
+                                            class="text-danger">*</span></label>
+                                    <input class="form-control" id="phone"
+                                           oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                           pattern="^0[0-9]{9}$" required
+                                           th:field="*{phoneNumber}"
+                                           title="Phone number must start from 0 and the length is 10"
+                                           type="tel">
+                                    <div class="text-danger" th:errors="*{phoneNumber}"
+                                         th:if="${#fields.hasErrors('phoneNumber')}"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Roles <span class="text-danger">*</span></label>
+                                <div class="flex justify-content-between">
+                                    <div class="form-check" th:each="role : ${roles}">
+                                        <label>
+                                            <input class="form-check-input me-2" style="margin-top: -.3rem"
+                                                   th:id="'role-' + ${role.id}" th:name="roleIds" th:value="${role.id}"
+                                                   type="checkbox">
+                                        </label>
+                                        <label class="form-check-label" th:for="'role-' + ${role.id}"
+                                               th:text="${role.roleName}"></label>
+                                    </div>
+                                </div>
+                                <div class="text-danger" th:errors="*{roles}"
+                                     th:if="${#fields.hasErrors('roles')}"></div>
+                            </div>
+
+
+                            <div class="mb-3">
+                                <label class="form-label">Status <span class="text-danger">*</span></label>
+                                <div class="form-check">
+                                    <input checked class="form-check-input" id="active" th:name="statusId"
+                                           type="radio" value="1">
+                                    <label class="form-check-label" for="active">Active</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" id="deactivate" th:name="statusId" type="radio"
+                                           value="2">
+                                    <label class="form-check-label" for="deactivate">Deactivate</label>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-2">
+                                <button class="btn btn-secondary" th:onclick="'window.location.href=\'/kss/admin/user/list\''" type="button">Cancel</button>
+                                <button class="btn btn-success ml-2" type="submit">Create</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>
+</body>
+</html>

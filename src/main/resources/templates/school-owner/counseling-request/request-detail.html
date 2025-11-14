@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/school-owner-layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Request Detail</title>
+
+    <link href="../../../static/css/request-detail.css" media="screen" rel="stylesheet"
+          th:href="@{/css/request-detail.css}"/>
+
+    <link href="../../../static/css/breadcrumb.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/breadcrumb.css}"/>
+    <script th:src="@{/js/mark-it-resolved.js}"></script>
+
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <div id="popup-resolve-success" th:attr="data-success=${resolveSuccess}"></div>
+    <!-- BreadCrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/owner/counselling-management/list}">Request Management</a>
+            </li>
+            <li aria-current="page" class="breadcrumb-item active">Request Detail</li>
+        </ol>
+    </nav>
+
+    <div class="container-fluid">
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="form-container">
+                <div class="title">
+                    <h1>Request Detail
+                        <span class="status-label"
+                              style="display: inline-block; padding: 5px 15px; font-size: 1.2rem; font-weight: bold;
+                                        border-radius: 20px; text-align: center; border: 2px solid; margin-left: 1rem;"
+                              th:class="${counsellingSchoolOwnerDTO.counsellingRequest.requestStatus.requestStatusName == 'Open' ? 'text-muted' :
+                                        (counsellingSchoolOwnerDTO.counsellingRequest.requestStatus.requestStatusName == 'Closed' ? 'text-success' : '')}"
+                              th:text="${counsellingSchoolOwnerDTO.counsellingRequest.requestStatus.requestStatusName}">
+                        </span>
+                    </h1>
+                </div>
+                <div class="form-field row">
+                    <div class="col-md-6">
+                        <label th:for="full_name">Full Name</label>
+                        <input class="form-control"
+                               disabled name="full_name"
+                               readonly th:value="${counsellingSchoolOwnerDTO.counsellingRequest.user.fullName}"
+                               type="text">
+                    </div>
+                    <div class="col-md-6">
+                        <label th:for="email">Email</label>
+                        <input class="form-control"
+                               disabled name="email"
+                               readonly th:value="${counsellingSchoolOwnerDTO.counsellingRequest.user.email}"
+                               type="text">
+                    </div>
+                </div>
+
+                <div class="form-field row">
+                    <div class="col-md-6">
+                        <label th:for="phone">Phone Num</label>
+                        <input class="form-control"
+                               disabled name="phone"
+                               readonly th:value="${counsellingSchoolOwnerDTO.counsellingRequest.user.phoneNumber}"
+                               type="text">
+                    </div>
+                    <div class="col-md-6">
+                        <label th:for="address">Address</label>
+                        <input class="form-control" disabled id="address" name="address" readonly type="text">
+                    </div>
+                </div>
+
+                <div class="form-field row">
+                    <div class="col-md-12">
+                        <label th:for="requested-school">Requested School</label>
+                        <input class="form-control"
+                               disabled
+                               name="requested-school" readonly
+                               th:value="${counsellingSchoolOwnerDTO.counsellingRequest.school.schoolDetail.schoolName}"
+                               type="text"></div>
+                </div>
+
+                <div class="form-field row">
+                    <div class="col-md-12">
+                        <label th:for="inquires">Inquires</label>
+                        <textarea class="form-control" disabled
+                                  name="inquires" readonly style="height: 12rem"
+                                  th:text="${counsellingSchoolOwnerDTO.requestDetail.notes}"></textarea>
+                    </div>
+                </div>
+
+                <form method="post"
+                      th:action="@{/owner/counselling-management/change-status/{requestId}(requestId=${counsellingSchoolOwnerDTO.counsellingRequest.id})}">
+                    <div class="form-field row">
+                        <div class="col-md-12">
+                            <label th:for="response">Your Response <span style="color: red;">*</span></label>
+                            <textarea class="form-control" name="response"
+                                      required style="height: 12rem"
+                                      th:attr="readonly=${counsellingSchoolOwnerDTO.counsellingRequest.requestStatus.requestStatusName == 'Closed'}"
+                                      th:text="${counsellingSchoolOwnerDTO.requestDetail.answers}"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Form Buttons -->
+                    <div class="form-buttons row">
+                        <div class="col-md-12 text-right">
+                            <div class="popup-modal-container">
+                                <!-- Button that will trigger the popup -->
+                                <div class="d-flex justify-content-end">
+                                    <button class="btn btn-primary" id="openPopupBtn"
+                                            th:if="${counsellingSchoolOwnerDTO.counsellingRequest.requestStatus.requestStatusName == 'Open'}"
+                                            type="button">
+                                        Mark it resolved
+                                    </button>
+                                </div>
+                                <!-- The Popup Modal -->
+                                <div class="popup" id="popup">
+                                    <div class="popup-content">
+                                        <p>Are you sure you want to mark this request resolved?</p>
+                                        <div class="popup-actions">
+                                            <button class="btn-no" id="closePopup">No. Take me back!</button>
+
+                                            <input name="_method" type="hidden" value="POST"/>
+                                            <button class="btn-yes" id="confirmAction" type="submit">Yes</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom warning popup -->
+    <div class="popup warning-popup-container" id="responsePopup">
+        <div class="warning-popup-content">
+            <p>Please provide your response before marking it as resolved.</p>
+            <div class="warning-popup-actions">
+                <button class="warning-btn-no" id="closeWarningPopup">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ResolveSuccessModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content rounded-3 shadow-sm">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-success" id="ResolveSuccessModalLabel">
+                        <i class="fas fa-check-circle me-2"></i> Success
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="fs-5">
+                        <i class="fas fa-thumbs-up"></i> This request has been successfully resolved.
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-success btn-sm" data-bs-dismiss="modal">
+                        <i class="fas fa-check-circle me-2"></i> OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>
+
+</body>
+</html>

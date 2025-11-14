@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Hello Spring Boot!</title>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type"/>
+
+    <link href="/css/core.css" media="screen" rel="stylesheet"
+          th:href="@{/css/core.css}"/>
+
+    <link href="/css/HeaderFooter.css" media="screen" rel="stylesheet"
+          th:href="@{/css/HeaderFooter.css}"/>
+
+
+
+    <link href="/css/LogOut.css" media="screen" rel="stylesheet"
+          th:href="@{/css/LogOut.css}"/>
+
+    <script src="../../static/js/LogOut.js"
+            th:src="@{/js/LogOut.js}"></script>
+
+    <!-- Bootstrap CSS + fontawesome-->
+    <link href="/bootstrap-5.3.5/dist/css/bootstrap.min.css" media="screen" rel="stylesheet"
+          th:href="@{/bootstrap-5.3.5/dist/css/bootstrap.min.css}"/>
+    <link href="/fontawesome-free-6.7.2-web/css/all.min.css" media="screen" rel="stylesheet"
+          th:href="@{/fontawesome-free-6.7.2-web/css/all.min.css}"/>
+    <link href="/css/slick-theme.css" media="screen" rel="stylesheet"
+          th:href="@{/css/slick-theme.css}"/>
+
+
+
+
+    <link href="/css/Sidebar.css" media="screen" rel="stylesheet"
+          th:href="@{/css/Sidebar.css}"/>
+    <!-- Bootstrap JS -->
+    <script th:src="@{/js/jquery-3.7.1.min.js}"></script>
+    <script th:src="@{/js/popper.min.js}"></script>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+    <script th:src="@{/js/FileSaver.min.js}"></script>
+    <script src="/bootstrap-5.3.5/dist/js/bootstrap.bundle.min.js" th:src="@{/bootstrap-5.3.5/dist/js/bootstrap.bundle.min.js}"></script>
+    <script src="/js/slick.min.js" th:src="@{/js/slick.min.js}"></script>
+
+
+
+    <style>
+        input[type="radio"]:checked, input[type="checkbox"]:checked {
+            background-color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+
+
+
+
+
+
+        <!-- Main Content -->
+        <div class=" bg-success">
+            <div layout:fragment="content">
+                <p>Content goes here...</p>
+            </div>
+        </div>
+
+
+
+
+
+
+<!-- ✅ Allow child templates to add JavaScript -->
+<th:block layout:fragment="scripts"></th:block>
+
+</body>
+</html>

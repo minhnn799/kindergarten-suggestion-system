@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/publicWeb-layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Home Page</title>
+
+    <link href="/css/home.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/home.css}"/>
+
+</head>
+<body>
+
+<th:block layout:fragment="content">
+    <!--==============================First content =======================================-->
+    <section class="hero">
+
+        <div class="hero-content">
+            <h1>Excellence in <br>early childhood education</h1>
+            <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration
+                in some form,</p>
+            <button class="join-btn">Join With Us</button>
+        </div>
+        <div class="hero-image">
+            <img alt="Kids Illustration"
+                 th:src="@{/uploads/logos/homeimage.png}">
+
+        </div>
+    </section>
+    <!-- =====================================Search Form ===================================-->
+
+    <section class="hero-content_search" id="search">
+
+        <div class="hero-overlay">
+            <h1>Find the ideal school</h1>
+            <p>Search by school name</p>
+
+            <form class="mb-4" method="get" th:action="@{/search-schools}">
+                <div class="input-group search-box">
+                    <input class="form-control" name="name" placeholder="Enter a school name" required type="text">
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </div>
+            </form>
+            <p>OR</p>
+            <p>Browse by location</p>
+
+            <form method="get" th:action="@{/schools-by-address}">
+                <div class="location-box">
+                    <!-- Chọn tỉnh/thành phố -->
+                    <div class="col-md-4">
+                        <select class="form-control" id="cityProvince" name="cityProvinceId" required>
+                            <option value="">-- City/Province --</option>
+                            <option th:each="city : ${cityProvinces}"
+                                    th:selected="${city.id == selectedCityProvinceId}"
+                                    th:text="${city.cityProvinceName}"
+                                    th:value="${city.id}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Chọn quận/huyện -->
+                    <div class="col-md-4">
+                        <select class="form-control" id="district"  name="districtId" disabled>
+                            <option value="">-- District --</option>
+                            <option th:each="district : ${districts}"
+                                    th:selected="${district.id == selectedDistrictId}"
+                                    th:text="${district.districtName}"
+                                    th:value="${district.id}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Nút tìm kiếm -->
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button class="btn btn-primary w-100" type="submit">Search</button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </section>
+    <!--=============================================================================-->
+    <section class="testimonials">
+        <h2>Our Testimonials</h2>
+        <div class="testimonial-list">
+            <div class="testimonial-item" th:each="feedback : ${topFeedbacks}">
+                <div class="background_img">
+
+                    <img alt="Will Kenny" th:src="@{/uploads/logos/default-avatar.png}">
+                </div>
+                <div class="testimonial-content">
+                    <h3 th:text="${feedback.user != null ? feedback.user.fullName : 'Unknown User'}">User Name</h3>
+                    <div class="rating"><span th:each="i : ${#numbers.sequence(1, feedback?.avg) ?: 0}">⭐</span></div>
+                    <p th:text="${feedback.feedback != null ? feedback.feedback : 'No feedback'}">Feedback content
+                        here
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--=================================================================================-->
+    <section class="services">
+        <h2>Providing Good Qualities <br> For Your Loving Kids</h2>
+        <div class="service-list">
+            <div class="service-item">
+                <img alt="Bus Services"
+                     th:src="@{/uploads/logos/training.png}">
+                <h3>Bus Services</h3>
+            </div>
+            <div class="service-item">
+                <img alt="Sports Training"
+                     th:src="@{/uploads/logos/training.png}">
+                <h3>Sports Training</h3>
+            </div>
+            <div class="service-item">
+                <img alt="Music Training"
+                     th:src="@{/uploads/logos/training.png}">
+                <h3>Music Training</h3>
+            </div>
+            <div class="service-item">
+                <img alt="Best Teachers"
+                     th:src="@{/uploads/logos/training.png}">
+                <h3>Best Teachers</h3>
+            </div>
+        </div>
+    </section>
+    <script>
+        document.getElementById("cityProvince").addEventListener("change", function () {
+    let cityProvinceId = this.value;
+    let districtSelect = document.getElementById("district");
+
+    // Reset lại district dropdown
+    districtSelect.innerHTML = '<option value="">-- District --</option>';
+
+    // Disable district dropdown nếu chưa chọn city
+    if (!cityProvinceId) {
+        districtSelect.disabled = true;
+        return;
+    }
+
+    // Nếu chọn city => enable district dropdown và load dữ liệu
+    districtSelect.disabled = false;
+
+    fetch(`/kss/api/districts?cityProvinceId=${cityProvinceId}`)
+        .then(response => response.json())
+        .then(data => {
+            if (!Array.isArray(data)) {
+                console.error("Invalid data format:", data);
+                return;
+            }
+
+            data.forEach(district => {
+                let option = document.createElement("option");
+                option.value = district.id;
+                option.textContent = district.districtName;
+                districtSelect.appendChild(option);
+            });
+        })
+        .catch(error => console.error("Error loading districts:", error));
+});
+
+
+
+       function logout() {
+           $.ajax({
+               url: "/kss/api/logout",
+               type: "POST",
+               success: function () {
+                   currentUser = null;
+                   localStorage.removeItem("currentUser"); // Xóa bộ nhớ cục bộ
+                   sessionStorage.removeItem("currentUser"); // Xóa phiên
+                   window.location.href = "/login";
+               }
+           });
+       }
+
+
+       document.addEventListener("DOMContentLoaded", function () {
+           // Lấy tất cả các phần tử .background_img
+           let backgroundImgs = document.querySelectorAll('.background_img img');
+
+           backgroundImgs.forEach(function (backgroundImg) {
+               // Tạo một màu ngẫu nhiên
+               let randomColor = getRandomColor();
+
+               // Gán màu nền cho .background_img
+               backgroundImg.style.backgroundColor = randomColor;
+           });
+
+           // Hàm tạo màu ngẫu nhiên
+           function getRandomColor() {
+               let letters = '0123456789ABCDEF';
+               let color = '#';
+               for (let i = 0; i < 6; i++) {
+                   color += letters[Math.floor(Math.random() * 16)];
+               }
+               return color;
+           }
+       });
+
+
+    </script>
+</th:block>
+</body>
+</html>

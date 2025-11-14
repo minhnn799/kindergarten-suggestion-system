@@ -1,0 +1,202 @@
+:root {
+    --header-color: #72e178;
+    --footer-color: #495456;
+
+}
+
+/*header{*/
+/*    !*position: fixed;*!*/
+/*    Top: 0;*/
+/*    width: 100%;*/
+/*    background-color: var(--header-color);*/
+/*    display: flex;*/
+/*    justify-content: space-between;*/
+
+/*}*/
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #4CAF50;
+    padding: 15px 50px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+footer {
+    width: 100%;
+    background-color: var(--footer-color);
+    color: white;
+    text-align: center;
+    padding: 0.5rem;
+    position: static;
+    bottom: 0;
+}
+
+
+.LogoImage {
+    height: 5rem;
+    width: 10rem;
+    padding-left: 2rem;
+}
+
+.header_menu ul {
+    display: flex;
+    gap: 2rem;
+}
+
+/*.header_menu{*/
+/*    display: flex;*/
+/*    justify-content: center;*/
+/*    align-items: center;*/
+/*}*/
+/*.header_menu ul li{*/
+/*    list-style-type: none;*/
+/*    font-weight: bold;*/
+/*    color: white;*/
+/*}*/
+/*.header_menu li a{*/
+/*    text-decoration: none;*/
+/*    color: white;*/
+/*}*/
+.user-menu {
+    position: relative;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 2rem;
+}
+
+.header-container {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.header_menu ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+}
+
+.header_menu ul li {
+    display: inline;
+}
+
+.header_menu ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-menu .dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    min-width: 150px;
+    display: none;
+    z-index: 100;
+}
+
+.user-menu:hover .dropdown {
+    display: block;
+}
+
+.dropdown a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #333;
+    transition: background-color 0.3s;
+}
+
+.dropdown a:hover {
+    background-color: #f0f0f0;
+}
+
+/* Bỏ gạch chân và đảm bảo Welcome! luôn hiển thị */
+.auth-user span {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Mũi tên nhỏ hơn */
+.arrow {
+    font-size: smaller;
+    cursor: pointer;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Menu dropdown ẩn mặc định */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    width: 150px;
+    z-index: 10;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Dropdown item */
+.dropdown-menu a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #333;
+    white-space: nowrap;
+}
+
+/* Hiển thị menu khi hover vào cả vùng chứa Welcome! */
+.auth-user:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu a:hover {
+    color: #333;
+    text-decoration: none;
+
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.container-fluid {
+    flex: 1;
+}
+
+footer {
+    margin-top: auto;  /* Push footer to the bottom */
+    text-align: center;
+    padding: 10px 0;
+}

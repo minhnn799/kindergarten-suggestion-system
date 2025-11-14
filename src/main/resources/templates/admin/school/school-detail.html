@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>School Review & Detail</title>
+
+    <link href="../../../static/css/school-private-detail.css" media="screen" rel="stylesheet"
+          th:href="@{/css/school-private-detail.css}"/>
+
+    <link href="../../../static/css/breadcrumb.css" media="screen" rel="stylesheet" th:href="@{/css/breadcrumb.css}"/>
+
+</head>
+<body>
+<th:block layout:fragment="content">
+    <div class="content">
+
+        <!-- BreadCrumb -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{list}">School Management</a></li>
+                <li aria-current="page" class="breadcrumb-item active">Review & Detail</li>
+            </ol>
+        </nav>
+
+
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Main Content -->
+                <div class="main-content">
+                    <div class="form-container">
+                        <div class="title">
+                            <h1>School Review & Detail
+                                <span class="status-label"
+                                      th:classappend="${schoolDTO.school.status.statusName == 'Saved' ? 'text-info' :
+                                     schoolDTO.school.status.statusName == 'Submitted' ? 'text-secondary' :
+                                     schoolDTO.school.status.statusName == 'Unpublished' ? 'text-muted' :
+                                     schoolDTO.school.status.statusName == 'Published' ? 'text-success' :
+                                     schoolDTO.school.status.statusName == 'Approved' ? 'text-warning' :
+                                     schoolDTO.school.status.statusName == 'Rejected' ? 'text-danger' :
+                                     schoolDTO.school.status.statusName == 'Unpublished by Admin' ? 'text-dark' : ''}"
+                                      th:text="${schoolDTO.school.status.statusName}">
+                                </span>
+                            </h1>
+                        </div>
+
+                        <form enctype="multipart/form-data" method="post"
+                              th:action="@{{schoolId}/change-status(schoolId=${schoolDTO.school.id})}"
+                              th:object="${schoolDTO}">
+                            <!-- School Name and School Type on the same row -->
+
+                            <!-- School Name & Type -->
+                            <div class="form-field row">
+                                <div class="col-md-6">
+                                    <label for="school-name">School Name</label>
+                                    <input class="form-control" id="school-name" readonly
+                                           th:value="${schoolDTO.schoolDetail.schoolName}" type="text">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="school-type">School Type</label>
+                                    <input class="form-control" id="school-type" readonly
+                                           th:value="${schoolDTO.school.type.typeName}" type="text">
+                                </div>
+                            </div>
+
+                            <div class="form-field row">
+                                <div class="col-md-6">
+                                    <label for="phone">Phone Number</label>
+                                    <input class="form-control" id="phone" readonly
+                                           th:value="${schoolDTO.schoolDetail.phoneNumber}" type="text">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email">Email</label>
+                                    <input class="form-control" id="email" readonly
+                                           th:value="${schoolDTO.schoolDetail.email}" type="text">
+                                </div>
+                            </div>
+
+                            <!-- Address Section -->
+                            <div class="form-field row">
+                                <label class="col-md-12">Address</label>
+                                <div class="col-md-3">
+                                    <label for="city">
+                                        <input class="form-control" id="city" readonly
+                                               th:value="${schoolDTO.cityProvince.cityProvinceName}" type="text">
+                                    </label>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label for="district">
+                                        <input class="form-control" id="district" readonly
+                                               th:value="${schoolDTO.district.districtName}" type="text">
+                                    </label>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label for="ward">
+                                        <input class="form-control" id="ward" readonly
+                                               th:value="${schoolDTO.ward.wardName}" type="text">
+                                    </label>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label for="address">
+                                        <input class="form-control" id="address" readonly
+                                               th:value="${schoolDTO.addressDetail.houseNum}" type="text">
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Child-receiving age and Education method -->
+                            <div class="form-field row">
+                                <div class="col-md-4">
+                                    <label for="education-method">Education Method</label>
+                                    <input class="form-control" id="education-method" readonly
+                                           th:value="${schoolDTO.school.method.methodName}" type="text">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="child-age">Child-receiving age</label>
+                                    <input class="form-control" id="child-age" readonly
+                                           th:value="${schoolDTO.childReceiving.childAge.childAgeRange}" type="text">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="fee">Fee/month (VND)</label>
+                                    <!--                                    <input class="form-control" id="fee" readonly-->
+                                    <!--                                           th:value="${schoolDTO.childReceiving.feeRange}" type="number">-->
+                                    <input class="form-control" id="fee" readonly
+                                           th:value="${#numbers.formatDecimal(schoolDTO.childReceiving.feeRange, 0, 0)}"
+                                           type="number">
+
+                                </div>
+                            </div>
+
+                            <!-- Facilities and Utilities -->
+                            <div class="facilities row">
+                                <p class="col-md-12">Facilities</p>
+                                <div class="col-md-4">
+                                    <label><input disabled name="selectedFacilityIds"
+                                                  th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(1)}"
+                                                  type="checkbox" value="1">
+                                        Outdoor playground</label>
+                                    <label><input disabled name="selectedFacilityIds"
+                                                  th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(2)}"
+                                                  type="checkbox" value="2">
+                                        Camera</label>
+                                    <label><input disabled name="selectedFacilityIds"
+                                                  th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(3)}"
+                                                  type="checkbox" value="3">
+                                        Swimming pool</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label><input disabled name="selectedFacilityIds"
+                                                  th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(4)}"
+                                                  type="checkbox" value="4">
+                                        Library</label>
+                                    <label><input disabled name="selectedFacilityIds"
+                                                  th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(5)}"
+                                                  type="checkbox" value="5">
+                                        Cafeteria</label>
+                                    <label><input disabled name="selectedFacilityIds"
+                                                  th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(6)}"
+                                                  type="checkbox" value="6">
+                                        Musical room</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label><input disabled name="selectedFacilityIds"
+                                                  th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(7)}"
+                                                  type="checkbox" value="7"> PE
+                                        room</label>
+                                    <label><input disabled name="selectedFacilityIds"
+                                                  th:checked="${schoolDTO.selectedFacilityIds != null and schoolDTO.selectedFacilityIds.contains(8)}"
+                                                  type="checkbox" value="8">
+                                        STEM room</label>
+                                </div>
+                            </div>
+                            <div class="utilities row">
+                                <p class="col-md-12">Utilities</p>
+                                <!-- Utility Column 3 -->
+                                <div class="col-md-4">
+                                    <label><input disabled name="selectedUtilityIds"
+                                                  th:checked="${schoolDTO.selectedUtilityIds != null and schoolDTO.selectedUtilityIds.contains(1)}"
+                                                  type="checkbox" value="1">
+                                        School bus</label>
+                                    <label><input disabled name="selectedUtilityIds"
+                                                  th:checked="${schoolDTO.selectedUtilityIds != null and schoolDTO.selectedUtilityIds.contains(5)}"
+                                                  type="checkbox" value="5">
+                                        Health check</label>
+                                    <label><input disabled name="selectedUtilityIds"
+                                                  th:checked="${schoolDTO.selectedUtilityIds != null and schoolDTO.selectedUtilityIds.contains(6)}"
+                                                  type="checkbox" value="6">
+                                        Picnic Activities</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label><input disabled name="selectedUtilityIds"
+                                                  th:checked="${schoolDTO.selectedUtilityIds != null and schoolDTO.selectedUtilityIds.contains(2)}"
+                                                  type="checkbox" value="2">
+                                        Breakfast</label>
+                                    <label><input disabled name="selectedUtilityIds"
+                                                  th:checked="${schoolDTO.selectedUtilityIds != null and schoolDTO.selectedUtilityIds.contains(3)}"
+                                                  type="checkbox" value="3">
+                                        After school care</label>
+                                    <label><input disabled name="selectedUtilityIds"
+                                                  th:checked="${schoolDTO.selectedUtilityIds != null and schoolDTO.selectedUtilityIds.contains(4)}"
+                                                  type="checkbox" value="4">
+                                        Saturday class</label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label><input disabled name="selectedUtilityIds"
+                                                  th:checked="${schoolDTO.selectedUtilityIds != null and schoolDTO.selectedUtilityIds.contains(7)}"
+                                                  type="checkbox" value="7">
+                                        E-Contact book</label>
+                                </div>
+                            </div>
+
+
+                            <!-- School Introduction and Image -->
+                            <div class="form-field row">
+                                <label for="school-introduction">School Introduction</label>
+                                <textarea class="form-control" id="school-introduction"
+                                          readonly
+                                          th:text="${schoolDTO.schoolDetail.schoolIntroduction}"></textarea>
+                            </div>
+                            <button class="edit-btn btn btn-success"
+                                    th:onclick="|window.location.href='/kss/admin/school/' + ${schoolId} + '/ratings'|"
+                                    type="button">
+                                Rating & Feedback
+                            </button>
+                            <div class="form-field row">
+                                <label>School Images</label>
+                                <div class="image-preview-container col-md-12" id="image-preview-container">
+                                    <img alt="School Image"
+                                         class="img-thumbnail" th:each="image : ${schoolDTO.schoolImages2}"
+                                         th:src="'/kss' + ${image.imageUrl}">
+                                </div>
+                            </div>
+
+                            <!-- Form Buttons -->
+                            <div class="form-buttons row">
+                                <div class="col-md-12 text-right">
+                                    <!-- Conditional buttons based on school status -->
+                                    <button class="cancel btn btn-secondary"
+                                            th:onclick="'window.location.href=\'/kss/admin/school/list\''"
+                                            type="button">Back
+                                    </button>
+<!--                                    <button class="cancel btn btn-primary"-->
+<!--                                            th:onclick="'window.location.href=\'/kss/owner/school/' + ${schoolId} +'/edit\''"-->
+<!--                                            type="button">Edit-->
+<!--                                    </button>-->
+<!--                                    <button class="cancel btn btn-danger"-->
+<!--                                            th:onclick="'window.location.href=\'/kss/owner/school/' + ${schoolId} +'/unpublish-by-admin\''"-->
+<!--                                            type="button">Unpublish by Admin-->
+<!--                                    </button>-->
+<!--                                    <button class="btn btn-success" name="action"-->
+<!--                                            th:if="${schoolDTO.school.status.id != 5}"-->
+<!--                                            type="submit"-->
+<!--                                            value="publish">-->
+<!--                                        Publish-->
+<!--                                    </button>-->
+<!--                                    <button class="btn btn-outline-primary" name="action"-->
+<!--                                            th:if="${schoolDTO.school.status.id == 5}"-->
+<!--                                            type="submit" value="unpublish">-->
+<!--                                        Unpublish-->
+<!--                                    </button>-->
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</th:block>
+</body>
+</html>

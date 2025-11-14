@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+
+    <title>School List</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"/>
+
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+
+    <script th:src="@{/js/jquery-3.7-1.min.js}"></script>
+
+    <link media="screen" rel="stylesheet" th:href="@{/css/breadcrumb.css}"/>
+
+    <link media="screen" rel="stylesheet" th:href="@{/css/view-search-school.css}"/>
+
+    <script th:src="@{/js/view-search-school.js}"></script>
+
+    <script>
+        function submitForm() {
+            document.getElementById('searchForm').submit();
+        }
+
+        function jumpToPage() {
+            const totalPages = /*[[${totalPages}]]*/ 999_999_999_999; // Default fallback
+            const input = prompt("Enter page number (1 - " + totalPages + "):");
+
+            if (input !== null) {
+                const page = parseInt(input);
+
+                if (!isNaN(page) && page >= 1 && page <= totalPages) {
+                    const form = document.getElementById('searchForm');
+                    const pageInput = document.getElementById('page');
+                    pageInput.value = page - 1; // Convert to 0-based index
+                    form.submit();
+                } else {
+                    alert("Please enter a valid page number between 1 and " + totalPages);
+                }
+            }
+        }
+    </script>
+
+    <script th:inline="javascript">
+        const totalPages = /* [[${totalPages}]]; */ 999_999_999_999;
+    </script>
+
+    <style>
+        .page-link.green-link {
+            color: #198754;
+            border-color: #198754;
+        }
+
+        .page-link.green-link:hover {
+            background-color: #198754;
+            color: white;
+        }
+
+        .page-item.active .page-link.green-link {
+            background-color: #198754;
+            border-color: #198754;
+            color: white;
+        }
+
+    </style>
+
+</head>
+<body>
+<div class="alert alert-success" role="alert" th:if="${approved}">
+    <span th:text="${approved}"></span>
+</div>
+<div class="alert alert-success" role="alert" th:if="${info}">
+    <span th:text="${info}"></span>
+</div>
+<div class="alert alert-success" role="alert" th:if="${successMessage}">
+    <span th:text="${successMessage}"></span>
+</div>
+
+<th:block layout:fragment="content">
+    <div id="popup-change-status-success" th:attr="data-success=${changeStatusMessage != null}"></div>
+    <div id="popup-review-success" th:attr="data-success=${schoolReview != null}"></div>
+    <div class="content">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <!--                <li class="breadcrumb-item"><a th:href="@{/list/find}">School Management</a></li>-->
+                <!--                <li class="breadcrumb-item active" aria-current="page">School List</li>-->
+            </ol>
+        </nav>
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Main Content -->
+                <div class="alert alert-success" role="alert" th:if="${approved}">
+                    <span th:text="${approved}"></span>
+                </div>
+                <div class="alert alert-success" role="alert" th:if="${info}">
+                    <span th:text="${info}"></span>
+                </div>
+                <div class="alert alert-success" role="alert" th:if="${successMessage}">
+                    <span th:text="${successMessage}"></span>
+                </div>
+                <div class="main-content">
+                    <div class="title row d-flex justify-content-between align-items-center">
+                        <h1>School List</h1>
+                    </div>
+                    <!-- Search Form -->
+                    <form class="search-bar mt-4" method="post" th:action="@{list}" th:object="${school}">
+                        <!-- Dòng 1: Search, School Type, Education Method -->
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <label for="search-schools">Search School</label>
+                                <input class="form-control" id="search-schools" placeholder="Search for schools..."
+                                       th:field="*{schoolName}" th:value="${school.schoolName}"
+                                       type="text">
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label for="filter-school-type">School Type</label>
+                                <select class="form-control" id="filter-school-type" name="typeId" th:field="*{typeId}">
+                                    <option value="">Select School Type</option>
+                                    <option th:each="schoolType : ${schoolTypes}"
+                                            th:selected="${schoolType.id == typeId}"
+                                            th:text="${schoolType.typeName}"
+                                            th:value="${schoolType.id}"></option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label for="filter-education-method">Education Method</label>
+                                <select class="form-control" id="filter-education-method" name="eduMethodId"
+                                        th:field="*{eduMethodId}">
+                                    <option value="">Select Education Method</option>
+                                    <option th:each="eduMethod : ${eduMethods}"
+                                            th:selected="${eduMethod.id == eduMethodId}"
+                                            th:text="${eduMethod.methodName}"
+                                            th:value="${eduMethod.id}"></option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Dòng 2: City, District, Ward -->
+                        <div class="row">
+                            <div class="form-group col-md-4">
+                                <label for="filter-city">City</label>
+                                <select class="form-control" id="filter-city" name="cityProvinceId"
+                                        onchange="loadDistricts(); handleCityChange();" th:field="*{cityProvinceId}">
+                                    <option value="">Select City</option>
+                                    <option th:each="cityProvince : ${cityProvinces}"
+                                            th:selected="${cityProvince.id == cityProvinceId}"
+                                            th:text="${cityProvince.cityProvinceName}"
+                                            th:value="${cityProvince.id}"></option>
+                                </select>
+                            </div>
+
+                            <div class="form-group col-md-4">
+                                <label for="filter-district">District</label>
+                                <select class="form-control" disabled id="filter-district"
+                                        name="districtId" onchange="loadWards(); handleDistrictChange();"
+                                        th:field="*{districtId}">
+                                    <option value="">Select District</option>
+                                    <option th:each="district : ${districts}"
+                                            th:selected="${district.id == districtId}"
+                                            th:text="${district.districtName}"
+                                            th:value="${district.id}">
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="form-group col-md-4">
+                                <label for="filter-ward">Ward</label>
+                                <select class="form-control" disabled id="filter-ward" name="wardId"
+                                        th:field="*{wardId}">
+                                    <option value="">Select Ward</option>
+                                    <option th:each="ward : ${wards}"
+                                            th:selected="${ward.id == wardId}"
+                                            th:text="${ward.wardName}"
+                                            th:value="${ward.id}">
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-12 btn-field text-center">
+                                <button class="btn search-school-btn" type="submit">Search School</button>
+                            </div>
+                        </div>
+                    </form>
+                    <!-- School Table -->
+                    <table class="table table-bordered mt-4" id="school-table">
+                        <thead>
+                        <tr>
+                            <th>School Name</th>
+                            <th>Email</th>
+                            <th>Address</th>
+                            <th>Phone No.</th>
+                            <th>Posted Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="school-list">
+                        <tr th:each="schooll : ${schools}">
+                            <td><a class="text-success"
+                                   th:href="@{{schoolId}(schoolId=${schooll.schoolId})}"
+                                   th:text="${schooll.schoolName}"></a></td>
+                            <td th:text="${schooll.phoneNumber}"></td>
+                            <td th:text="${schooll.email}"></td>
+                            <td th:text="${schooll.fullAddress}"></td>
+                            <td th:text="${schooll.createdAt}"></td>
+                            <th th:text="${schooll.statusName}"></th>
+                            <td>
+                                <a class="btn btn-sm publish-unpublish-btn"
+                                   th:classappend="${schooll.statusName == 'Published' ? 'btn-danger' : 'btn-success'}"
+                                   th:href="@{{id}/change-status(id=${schooll.schoolId})}">
+                                    <span th:text="${schooll.statusName == 'Published' ? 'Unpublish' : 'Publish'}"></span>
+                                </a>
+
+
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <!--                    <div class="mt-4 d-flex justify-content-center">-->
+                    <!--                        <nav>-->
+                    <form method="post" th:action="@{list}" th:id="searchForm" th:object="${school}">
+                        <input th:field="*{schoolName}" th:value="${school.schoolName}" type="hidden">
+                        <input th:field="*{typeId}" th:value="${school.typeId}" type="hidden">
+                        <input th:field="*{eduMethodId}" th:value="${school.eduMethodId}" type="hidden">
+                        <input th:field="*{cityProvinceId}" th:value="${school.cityProvinceId}" type="hidden">
+                        <input th:field="*{districtId}" th:value="${school.districtId}" type="hidden">
+                        <input th:field="*{wardId}" th:value="${school.wardId}" type="hidden">
+                        <input id="page" th:value="${page}" type="hidden">
+
+                        <!-- Pagination + Size Selector -->
+                        <div class="d-flex justify-content-center align-items-center flex-wrap mt-4 gap-3">
+
+                            <!-- Pagination -->
+                            <ul class="pagination mb-0 justify-content-center">
+
+                                <!-- First Button -->
+                                <li class="page-item">
+                                    <button class="page-link green-link" name="page"
+                                            th:classappend="${page == 0} ? 'disabled'"
+                                            th:value="${0}"
+                                            type="submit">First
+                                    </button>
+                                </li>
+
+                                <!-- Show all pages if totalPages <= 5 -->
+                                <th:block th:if="${totalPages <= 5}">
+                                    <!-- Loop through all the pages when totalPages is less than or equal to 5 -->
+                                    <th:block th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                                        <li class="page-item">
+                                            <button name="page"
+                                                    th:classappend="${page == i ? 'page-link green-link active' : 'page-link green-link'}"
+                                                    th:text="${i + 1}" th:value="${i}" type="submit">
+                                            </button>
+                                        </li>
+                                    </th:block>
+                                </th:block>
+
+                                <!-- Otherwise, show specific pages if totalPages > 5 -->
+                                <th:block th:if="${totalPages > 5}">
+                                    <!-- First Pages: Show first pages if we are near the beginning -->
+                                    <th:block th:if="${page <= 2}">
+                                        <li class="page-item">
+                                            <button name="page"
+                                                    th:classappend="${page == 0 ? 'page-link green-link active' : 'page-link green-link'}"
+                                                    th:text="'1'" th:value="0" type="submit">
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button name="page"
+                                                    th:classappend="${page == 1 ? 'page-link green-link active' : 'page-link green-link'}"
+                                                    th:text="'2'" th:value="1" type="submit">
+                                            </button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button name="page"
+                                                    th:classappend="${page == 2 ? 'page-link green-link active' : 'page-link green-link'}"
+                                                    th:text="'3'" th:value="2" type="submit">
+                                            </button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button class="page-link green-link" onclick="jumpToPage()" type="button">
+                                                ...
+                                            </button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button name="page"
+                                                    th:classappend="${page == 4 ? 'page-link green-link active' : 'page-link green-link'}"
+                                                    th:text="'5'" th:value="4" type="submit">
+                                            </button>
+                                        </li>
+                                    </th:block>
+
+                                    <!-- Middle Pages: Show surrounding pages for the current page -->
+                                    <th:block th:if="${page > 2 && page < totalPages - 3}">
+                                        <li class="page-item">
+                                            <button name="page"
+                                                    th:classappend="${page == page - 2 ? 'page-link green-link active' : 'page-link green-link'}"
+                                                    th:text="${page - 1}" th:value="${page - 2}" type="submit">
+                                            </button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button name="page"
+                                                    th:classappend="${page == page - 1? 'page-link green-link active' : 'page-link green-link'}"
+                                                    th:text="${page}" th:value="${page - 1}" type="submit">
+                                            </button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button name="page"
+                                                    th:classappend="${page == page ? 'page-link green-link active' : 'page-link green-link'}"
+                                                    th:text="${page + 1}" th:value="${page}" type="submit">
+                                            </button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button class="page-link green-link" onclick="jumpToPage()" type="button">
+                                                ...
+                                            </button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button name="page"
+                                                    th:classappend="${page == page + 2 ? 'page-link green-link active' : 'page-link green-link'}"
+                                                    th:text="${page + 3}" th:value="${page + 2}" type="submit">
+                                            </button>
+                                        </li>
+                                    </th:block>
+
+                                    <!-- Last pages: page >= totalPages - 3 -->
+                                    <th:block th:if="${page >= totalPages - 3}">
+                                        <li class="page-item">
+                                            <button name="page"
+                                                    th:classappend="${page == totalPages - 5 ? 'page-link green-link active' : 'page-link green-link'}"
+                                                    th:text="${totalPages - 4}" th:value="${totalPages - 5}"
+                                                    type="submit">
+                                            </button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button class="page-link green-link" onclick="jumpToPage()" type="button">
+                                                ...
+                                            </button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button name="page"
+                                                    th:classappend="${page == totalPages - 3 ? 'page-link green-link active' : 'page-link green-link'}"
+                                                    th:text="${totalPages - 2}" th:value="${totalPages - 3}"
+                                                    type="submit">
+                                            </button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button name="page"
+                                                    th:classappend="${page == totalPages - 2 ? 'page-link green-link active' : 'page-link green-link'}"
+                                                    th:text="${totalPages - 1}" th:value="${totalPages - 2}"
+                                                    type="submit">
+                                            </button>
+                                        </li>
+                                        <li class="page-item">
+                                            <button name="page"
+                                                    th:classappend="${page == totalPages - 1 ? 'page-link green-link active' : 'page-link green-link'}"
+                                                    th:text="${totalPages}" th:value="${totalPages - 1}" type="submit">
+
+                                            </button>
+                                        </li>
+                                    </th:block>
+                                </th:block>
+                                <!-- Next Button -->
+                                <li class="page-item">
+                                    <button class="page-link green-link" name="page"
+                                            th:classappend="${page + 1 == totalPages} ? 'disabled'"
+                                            th:value="${page + 1}" type="submit">Next
+                                    </button>
+                                </li>
+                            </ul>
+                            <!-- Page Size Selector -->
+                            <label class="ms-3">
+                                <select class="form-select" id="size" name="size" onchange="submitForm()">
+                                    <option th:selected="${size == 5}" th:value="5">5</option>
+                                    <option th:selected="${size == 10}" th:value="10">10</option>
+                                    <option th:selected="${size == 20}" th:value="20">20</option>
+                                    <option th:selected="${size == 30}" th:value="30">30</option>
+                                    <option th:selected="${size == 50}" th:value="50">50</option>
+                                </select>
+                            </label>
+                        </div>
+
+                    </form>
+
+                    <!--                        </nav>-->
+                    <!--                    </div>-->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Status Modal Add-->
+    <div class="modal fade" id="changeStatusSuccessModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content rounded-3 shadow-sm">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-success" id="addSuccessModalLabel">
+                        <i class="fas fa-check-circle me-2"></i> Success
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="fs-5">
+                        <i class="fas fa-thumbs-up"></i>
+                        <span th:text="${changeStatusMessage != null ? changeStatusMessage : 'The school status has been updated.'}"></span>
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-success btn-sm" data-bs-dismiss="modal">
+                        <i class="fas fa-check-circle me-2"></i> OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Status Modal Add-->
+    <div class="modal fade" id="reviewStatusSuccessModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content rounded-3 shadow-sm">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-success" id="reviewStatusSuccessModalLabel">
+                        <i class="fas fa-check-circle me-2"></i> Success
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="fs-5">
+                        <i class="fas fa-thumbs-up"></i>
+                        <span th:text="${schoolReview != null ? schoolReview : 'The school status has been updated.'}"></span>
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-success btn-sm" data-bs-dismiss="modal">
+                        <i class="fas fa-check-circle me-2"></i> OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const trigger = document.getElementById('popup-change-status-success');
+            const showStatusSuccess = trigger?.dataset.success === 'true';
+            const reviewTrigger = document.getElementById('popup-review-success');
+            const showPopupReview = reviewTrigger?.dataset.success === 'true';
+            if (showStatusSuccess) {
+                $('#changeStatusSuccessModal').modal('show');
+            }
+            if (showPopupReview) {
+                $('#reviewStatusSuccessModal').modal('show');
+            }
+        });
+    </script>
+
+</th:block>
+
+</body>
+</html>

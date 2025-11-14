@@ -1,0 +1,13 @@
+
+.row > * {
+    width: 0;
+
+}
+
+.sidebar-nav li {
+    list-style-type: none;
+}
+
+.container {
+    width: 80%;
+}

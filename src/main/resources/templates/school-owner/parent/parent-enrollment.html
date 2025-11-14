@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"
+      layout:decorate="~{layouts/school-owner-layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Parent Enrolled</title>
+    <link href="../../static/css/parent-enrollment.css" media="screen" rel="stylesheet"
+          th:href="@{/css/parent-enrollment.css}"/>
+
+    <link href="../../static/css/view-search-school.css" media="screen" rel="stylesheet"
+          th:href="@{/css/view-search-school.css}"/>
+    <script src="/../static/js/parent-enrollment.js" th:src="@{/js/parent-enrollment.js}"></script>
+</head>
+<body>
+<script src="/../static/js/parent-enrollment.js" th:src="@{/js/parent-enrollment.js}"></script>
+
+<th:block layout:fragment="content">
+    <div id="popup-enroll-review" th:attr="data-success=${enrollReview != null}"></div>
+    <div class="content">
+        <!--    <nav aria-label="breadcrumb">-->
+        <!--      <ol class="breadcrumb">-->
+        <!--        &lt;!&ndash;                <li class="breadcrumb-item"><a th:href="@{/list/find}">School Management</a></li>&ndash;&gt;-->
+        <!--        &lt;!&ndash;                <li class="breadcrumb-item active" aria-current="page">School List</li>&ndash;&gt;-->
+        <!--      </ol>-->
+        <!--    </nav>-->
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Main Content -->
+
+                <div class="main-content">
+                    <div class="title row d-flex justify-content-between align-items-center">
+                        <h1>Parent Enrolled</h1>
+                    </div>
+                    <!--          ================-->
+                    <div class="alert alert-success" role="alert" th:if="${success}">
+                        <span th:text="${success}"></span>
+                    </div>
+                    <div class="alert alert-danger" role="alert" th:if="${error}">
+                        <span th:text="${error}"></span>
+                    </div>
+
+                    <!-- School Table -->
+                    <table class="table table-bordered mt-4" id="school-table">
+                        <thead>
+                        <tr>
+                            <th>Parent Name</th>
+                            <th>School Name</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="school-list">
+                        <tr th:each="enrollment : ${enrollments}">
+                            <td th:text="${enrollment.parentName}"></td>
+                            <td th:text="${enrollment.schoolName}"></td>
+                            <td th:text="${enrollment.status}"></td>
+                            <td>
+                                <!-- Hiển thị nút khi status không phải là 4 (Approved) hoặc 5 (Rejected) -->
+                                <form method="post"
+                                      style="display: flex; justify-content: center; gap: 10px;"
+                                      th:action="@{/owner/enrollment/{id}/status(id=${enrollment.enrollmentId})}"
+                                      th:if="${enrollment.status != 'approved' and enrollment.status != 'rejected'}">
+
+
+                                    <button class=" btn btn-success" name="statusId" type="submit" value="4">Approve
+                                    </button>
+                                    <button class="btn btn-danger" name="statusId" type="submit" value="5">Reject
+                                    </button>
+
+                                </form>
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="enrollStatusSuccessModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content rounded-3 shadow-sm">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-success" id="enrollStatusSuccessModalLabel">
+                        <i class="fas fa-check-circle me-2"></i> Success
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="fs-5">
+                        <i class="fas fa-thumbs-up"></i>
+                        <span th:text="${enrollReview != null ? enrollReview : 'Enrollment status has been updated.'}"></span>
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-success btn-sm" data-bs-dismiss="modal">
+                        <i class="fas fa-check-circle me-2"></i> OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</th:block>
+</body>
+</html>

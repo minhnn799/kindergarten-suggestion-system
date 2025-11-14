@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify OTP</title>
+    <link href="/bootstrap-5.3.5/dist/css/bootstrap.min.css" media="screen" rel="stylesheet"
+          th:href="@{/bootstrap-5.3.5/dist/css/bootstrap.min.css}"/>
+    <style>
+        .otp-field {
+            flex-direction: row;
+            column-gap: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .otp-field input {
+            height: 45px;
+            width: 42px;
+            border-radius: 6px;
+            outline: none;
+            font-size: 1.125rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .otp-field input:focus {
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .otp-field input::-webkit-inner-spin-button,
+        .otp-field input::-webkit-outer-spin-button {
+            display: none;
+        }
+
+        .resend {
+            font-size: 12px;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            color: black;
+            font-size: 12px;
+            text-align: right;
+            font-family: monospace;
+        }
+
+        .footer a {
+            color: black;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<!--<div class="container">-->
+<!--    <h2 class="form-signin-heading">Xác nhận mã OTP</h2>-->
+<!--    <form th:action="@{/verifyforgetotp}" method="post">-->
+<!--        <div class="form-group">-->
+<!--            <input type="text" name="otp" class="form-control" placeholder="Nhập mã OTP" required="required"/>-->
+<!--            <span th:if="${otpError}" class="text-danger">Mã OTP không chính xác</span>-->
+<!--        </div>-->
+<!--        <button class="btn btn-lg btn-primary btn-block" type="submit">Xác nhận</button>-->
+<!--    </form>-->
+<!--</div>-->
+<section class="container-fluid bg-body-tertiary d-block">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-6 col-lg-4" style="min-width: 500px;">
+            <div class="card bg-white mb-5 mt-5 border-0" style="box-shadow: 0 12px 15px rgba(0, 0, 0, 0.02);">
+                <div class="card-body p-5 text-center">
+                    <h4>Verify OTP</h4>
+                    <p>Your code was sent to you via email</p>
+
+                    <!-- Form OTP -->
+                    <form method="post" th:action="@{/verifyforgetotp}">
+                        <div class="otp-field mb-4">
+                            <input class="otp-input" maxlength="1" required type="number"/>
+                            <input class="otp-input" disabled maxlength="1" type="number"/>
+                            <input class="otp-input" disabled maxlength="1" type="number"/>
+                            <input class="otp-input" disabled maxlength="1" type="number"/>
+                            <input class="otp-input" disabled maxlength="1" type="number"/>
+                            <input class="otp-input" disabled maxlength="1" type="number"/>
+                        </div>
+
+                        <!-- Trường ẩn để chứa chuỗi OTP -->
+                        <input id="otp" name="otp" type="hidden"/>
+
+                        <!-- Hiển thị lỗi nếu có -->
+                        <div class="text-danger mb-3" th:if="${otpError}">
+                            <span>OTP is not correct</span>
+                        </div>
+
+                        <button class="btn btn-primary mb-3" disabled type="submit">Verify</button>
+                    </form>
+
+                    <p class="resend text-muted mb-0">
+                        Didn't receive code <a th:href="@{requestforgetotp}">Request again</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- JavaScript -->
+<script>
+    const inputs = document.querySelectorAll(".otp-input");
+    const hiddenOtpField = document.querySelector("#otp");
+    const button = document.querySelector("button[type='submit']");
+
+    window.addEventListener("load", () => inputs[0].focus());
+    button.setAttribute("disabled", "disabled");
+
+    function updateOtpField() {
+        let otpValue = '';
+        inputs.forEach(input => otpValue += input.value);
+        hiddenOtpField.value = otpValue;  // Cập nhật chuỗi OTP
+    }
+
+    inputs.forEach((input, index1) => {
+        input.addEventListener("keyup", (e) => {
+            const currentInput = input;
+            const nextInput = input.nextElementSibling;
+            const prevInput = input.previousElementSibling;
+
+            // Giới hạn số lượng ký tự nhập
+            if (currentInput.value.length > 1) {
+                currentInput.value = currentInput.value[0]; // Chỉ lấy ký tự đầu tiên
+            }
+
+            // Chuyển focus đến ô tiếp theo nếu có
+            if (nextInput && currentInput.value !== "") {
+                nextInput.removeAttribute("disabled");
+                nextInput.focus();
+            }
+
+            // Quay lại ô trước đó khi nhấn Backspace
+            if (e.key === "Backspace") {
+                if (prevInput) {
+                    prevInput.focus();
+                    prevInput.removeAttribute("disabled");
+                    currentInput.value = ""; // Xóa giá trị hiện tại
+                }
+            }
+
+            updateOtpField(); // Cập nhật chuỗi OTP
+
+            // Kích hoạt nút "Xác nhận" khi các ô đã được điền đầy đủ
+            button.setAttribute("disabled", "disabled");
+            if ([...inputs].every(input => input.value !== "")) {
+                button.removeAttribute("disabled");
+            }
+        });
+
+        // Xử lý sự kiện dán (paste)
+        input.addEventListener("paste", (event) => {
+            event.preventDefault();
+
+            // Lấy giá trị được dán vào và tách các ký tự ra
+            const pastedValue = (event.clipboardData || window.clipboardData).getData("text").trim();
+            const otpLength = inputs.length;
+
+            // Nếu số lượng ký tự dán vào vượt quá độ dài OTP, chỉ lấy phần cần thiết
+            const otpArray = pastedValue.split('').slice(0, otpLength);
+
+            // Gán giá trị đã dán vào các ô tương ứng
+            inputs.forEach((input, index) => {
+                input.value = otpArray[index] || ''; // Nếu đã hết ký tự dán, các ô còn lại sẽ rỗng
+                input.removeAttribute("disabled"); // Kích hoạt ô tiếp theo
+            });
+
+            // Cập nhật chuỗi OTP sau khi dán
+            updateOtpField();
+
+            // Nếu các ô đã được điền đầy đủ, kích hoạt nút "Xác nhận"
+            if ([...inputs].every(input => input.value !== "")) {
+                button.removeAttribute("disabled");
+            }
+        });
+    });
+
+</script>
+
+
+</body>
+</html>

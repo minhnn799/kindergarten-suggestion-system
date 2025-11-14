@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang=""
+      layout:decorate="~{layouts/layout}"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+
+    <link href="../../static/css/breadcrumb.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/breadcrumb.css}"/>
+
+
+    <link href="/css/user-list.css"
+          media="screen"
+          rel="stylesheet" th:href="@{/css/user-list.css}"/>
+</head>
+<body>
+<th:block layout:fragment="content">
+    <div id="popup-trigger-add-user" th:attr="data-success=${userAdded}"></div>
+    <div id="popup-change-status-success" th:attr="data-success=${changeStatusSuccess}"></div>
+    <div class="UserListContent">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <!--                <li class="breadcrumb-item"><a th:href="@{list}">User </a></li>-->
+                <!--                <li class="breadcrumb-item active" aria-current="page">User Management</li>-->
+            </ol>
+        </nav>
+        <div class="SearchAdd row mb-2 d-flex justify-content-between">
+            <form class="col-6 SearchAdd-form" method="post" th:action="@{list}">
+                <label>
+                    <input class="SearchUser" name="fullName" placeholder="Search for users..." th:value="${fullName}"
+                           type="text">
+                </label>
+                <button class="bg-success text-white" type="submit">Search</button>
+            </form>
+            <button class="AddUser col-4 bg-success text-white" th:onclick="'window.location.href=\'/kss/admin/user/add\''"
+                    type="submit">
+                <span class="fa-solid fa-user-plus">
+                </span>Add user
+            </button>
+        </div>
+
+        <div class="UserListTable">
+            <table class="user-table">
+                <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone No.</th>
+                    <th>DOB</th>
+                    <th>Address</th>
+                    <th>Actions</th> <!-- Added -->
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="user : ${userDTOs}">
+                    <td><a class="text-success" style="text-decoration: none" th:href="@{detail/{id}(id=${user.user.id})}"
+                           th:text="${user.user.fullName}"></a></td>
+                    <td th:text="${user.user.email}"></td>
+                    <td th:text="${user.user.phoneNumber}"></td>
+                    <td th:text="${user.user.dob}"></td>
+                    <td th:text="${user.user.address}"></td>
+                    <td>
+                        <form th:action="@{/admin/user/{id}/change-status(id=${user.user.id})}" method="post">
+                            <button type="submit"
+                                    class="btn btn-sm"
+                                    th:classappend="${user.user.status.statusName == 'Activated'} ? ' btn-danger' : ' btn-success'"
+                                    th:text="${user.user.status.statusName == 'Activated'} ? 'Deactivate' : 'Activate'">
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="pagination-controls mt-3 d-flex justify-content-between align-items-center">
+                <form method="post" th:action="@{/admin/user/list}" class="d-flex align-items-center">
+                    <input type="hidden" name="fullName" th:value="${fullName}" />
+
+                    <!-- Button group -->
+                    <div class="btn-group me-3" role="group">
+                        <!-- First -->
+                        <button class="btn btn-outline-success"
+                                type="submit"
+                                name="page"
+                                value="0"
+                                th:disabled="${page == 0}">
+                            &laquo;
+                        </button>
+
+                        <!-- Previous -->
+                        <button class="btn btn-outline-success"
+                                type="submit"
+                                name="page"
+                                th:value="${page - 1}"
+                                th:disabled="${page == 0}">
+                            &lsaquo;
+                        </button>
+
+                        <!-- Page numbers -->
+                        <button class="btn btn-outline-success"
+                                type="submit"
+                                name="page"
+                                th:each="i : ${pages}"
+                                th:value="${i}"
+                                th:text="${i + 1}"
+                                th:classappend="${i == page} ? ' active btn-success' : ''">
+                        </button>
+
+                        <!-- Next -->
+                        <button class="btn btn-outline-success"
+                                type="submit"
+                                name="page"
+                                th:value="${page + 1}"
+                                th:disabled="${page == totalPages - 1}">
+                            &rsaquo;
+                        </button>
+
+                        <!-- Last -->
+                        <button class="btn btn-outline-success"
+                                type="submit"
+                                name="page"
+                                th:value="${totalPages - 1}"
+                                th:disabled="${page == totalPages - 1}">
+                            &raquo;
+                        </button>
+                    </div>
+
+                    <!-- Page size selector -->
+                    <label for="size" class="me-2">Size:</label>
+                    <select name="size" id="size" class="form-select me-3"
+                            onchange="this.form.page.value = 0; this.form.submit();">
+                        <option th:value="10" th:selected="${size == 10}">10</option>
+                        <option th:value="20" th:selected="${size == 20}">20</option>
+                        <option th:value="50" th:selected="${size == 50}">50</option>
+                        <option th:value="100" th:selected="${size == 100}">100</option>
+                    </select>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Success Modal Add-->
+    <div class="modal fade" id="addSuccessModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content rounded-3 shadow-sm">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-success" id="addSuccessModalLabel">
+                        <i class="fas fa-check-circle me-2"></i> Success
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="fs-5">
+                        <i class="fas fa-thumbs-up"></i> An account has been sent by email to the user.
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-success btn-sm" data-bs-dismiss="modal">
+                        <i class="fas fa-check-circle me-2"></i> OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="changeStatusModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content rounded-3 shadow-sm">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-success" id="changeStatusModalLabel">
+                        <i class="fas fa-check-circle me-2"></i> Success
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="fs-5">
+                        <i class="fas fa-thumbs-up"></i> The status of the account has been changed successfully.
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-success btn-sm" data-bs-dismiss="modal">
+                        <i class="fas fa-check-circle me-2"></i> OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const trigger = document.getElementById('popup-trigger-add-user');
+            const showSuccess = trigger?.dataset.success === "true";
+            const statusTrigger = document.getElementById('popup-change-status-success');
+            const showChangeStatus = statusTrigger?.dataset.success === "true";
+
+            if(showSuccess) {
+                $('#addSuccessModal').modal('show');
+            }
+
+            if(showChangeStatus) {
+                $('#changeStatusModal').modal('show');
+            }
+        });
+
+
+    </script>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bảo trì hệ thống</title>
+    <link href="/bootstrap-5.3.5/dist/css/bootstrap.min.css" media="screen" rel="stylesheet"
+          th:href="@{/bootstrap-5.3.5/dist/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/css/error.css}">
+</head>
+<body>
+<div class="error-container">
+    <div class="error-code">🚧</div>
+    <div class="error-message">Feature is under maintenance, please try again later!</div>
+    <a class="btn btn-success" th:href="@{/home}">Return to Homepage</a>
+</div>
+</body>
+</html>

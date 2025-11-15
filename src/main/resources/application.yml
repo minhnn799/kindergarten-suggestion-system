@@ -19,16 +19,10 @@ spring:
   application:
     name: kindergarten-suggestion-system
   datasource:
-
-#    url: jdbc:mysql://35.220.244.28:3306/KindergartenDB
-#    username: root
-#    password: '}"7YKqRKz)GhzZ;{'
-
-    url: jdbc:mysql://localhost:3306/KindergartenDB
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/kindergartendb
     username: root
     password: root
-
-    driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
       ddl-auto: validate

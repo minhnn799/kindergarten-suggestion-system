@@ -21,7 +21,8 @@ public interface SchoolDetailRepository extends JpaRepository<SchoolDetail, Inte
             "AND s.status.id = :statusId")
     Page<SchoolDetail> findSchoolsByLocation(@Param("cityProvinceId") Long cityProvinceId,
                                              @Param("districtId") Long districtId,
-                                             Pageable pageable,int statusId);
+                                             Pageable pageable,
+                                             @Param("statusId") int statusId);
 
 
     Page<SchoolDetail> findBySchoolNameContainingIgnoreCaseAndSchool_Status_Id(String name, int statusId, Pageable pageable);
